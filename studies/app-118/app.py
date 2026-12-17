@@ -185,9 +185,9 @@ def main():
     tabs=st.tabs([':material/visibility: This image',':material/tune: Cutoff sweep',':material/table_rows: Spacings',':material/science: Displacement bias',':material/fact_check: Evidence and limits'])
     with tabs[0]:
         a,b,c,d=st.columns(4);a.metric('Nominal cutoff','%.2f'%cut,border=True)
-        b.metric('Same cutoff on the filtered scale','%.3f'%teq,delta='%+.3f'%(teq-cut),delta_color='off',border=True,help='Filtering first and then applying the nominal cutoff gives the same detections as the starter run at this cutoff. Computed from the image alone.')
-        c.metric('Raw spacings with both ends found','%d of %d'%(n['kept'],S0['total']),delta='%+d against cutoff 0.25'%(n['kept']-base['n']['kept']) if cut!=0.25 else None,border=True)
-        d.metric('Missing here, found at a lower cutoff',n['cutoff'],border=True,help='Both ends reappear at a lower cutoff. A prompt to look, not a recovered measurement.')
+        b.metric('Filtered-scale cutoff','%.3f'%teq,delta='%+.3f'%(teq-cut),delta_color='off',border=True,help='Filtering first and then applying the nominal cutoff gives the same detections as the starter run at this cutoff. Computed from the image alone.')
+        c.metric('Raw spacings kept','%d of %d'%(n['kept'],S0['total']),delta='%+d against cutoff 0.25'%(n['kept']-base['n']['kept']) if cut!=0.25 else None,border=True)
+        d.metric('Lost to the cutoff',n['cutoff'],border=True,help='Both ends reappear at a lower cutoff. A prompt to look, not a recovered measurement.')
         f=fig_three(x,sigma,cut,sw,raw,sp);st.pyplot(f,alt='The image raw, smoothed at the starter cutoff and smoothed at the chosen cutoff, with spacings coloured by whether both ends are found')
         if 0<=teq<=1 and abs(teq-cut)>=0.005:msg='Smoothing changes the peak heights while the cutoff stays on the unfiltered scale. On this image a cutoff of **%.2f** applied after filtering first corresponds to **%.3f** in the starter, so the starter as shipped is the **%s** of the two.'%(cut,teq,'stricter' if teq<cut else 'more lenient')
         else:msg='On this image the two orders of operation land on nearly the same cutoff (%.3f).'%teq

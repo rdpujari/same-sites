@@ -4,3 +4,5 @@ primaryColor = "#257de0"
 linkColor = "#257de0"
 [browser]
 gatherUsageStats = false
+[client]
+toolbarMode = "minimal"
