@@ -22,10 +22,12 @@ Five small networks are trained on synthetic images to return a clean column map
 
 The test was registered before any held-out frame was scored. On 85 single frames of SrTiO₃, scored against the mean of 20 other frames of the same field, the ensemble measured 97.3% of the lattice spacings against 90.6% for the starter's smoothing. Spacing error fell from 0.75 to 0.53 px and spurious detections from 947 to 391. A second registered rule was met as well: a reliability score built from the spread of a spacing across filter widths ranks spacings 6.9% better than the earlier evidence score, with nothing trained.
 
-Run afterwards on the ten experimental frames, the ensemble measured 508 of 514 reference spacings against 455, with 30 extra detections against 51. Those references are fitted, and the networks were trained on synthetic images from the same record, so this is agreement and not an independent test of accuracy. On the Wei images the ensemble measured fewer spacings than the starter, so it is not a general remedy either. Most of that loss is in the 61 images whose column spacing is wider than the 8 to 14 px of the training images: 33.8% against 57.6% there, and 82.8% against 85.9% inside that range. Spacing is not the whole explanation, since the repeated-scan frames are at about 18 px, and resampling with a label-free estimate of the spacing did not repair it ([details](studies/ensemble-118/README.md)).
+Run afterwards on the ten experimental frames, the ensemble measured 508 of 514 reference spacings against 455, with 30 extra detections against 51. Those references are fitted, and the networks were trained on synthetic images from the same record, so this is agreement and not an independent test of accuracy. On the Wei images the ensemble measured fewer spacings than the starter, so it is not a general remedy either. Most of that loss is in the 61 images whose column spacing is wider than the 8 to 14 px of the training images: 33.8% against 57.6% there, and 82.8% against 85.9% inside that range. Spacing is not the whole explanation, since the repeated-scan frames are at about 18 px, and resampling with a label-free estimate of the spacing did not repair it ([details](studies/ensemble-118/README.md)). Retrained on the same scenes resampled to a wider range of spacings, under a protocol hashed first, the ensemble measured 67.3% of the Wei spacings against 49.8% before, which met its rule. These images had been used to find the loss, so they were not an untouched test set. Against the starter's 64.5% the gain of 2.7 points has an interval that includes zero (−5.6 to 10.6), so that rule was missed, with 2,482 extra detections against 38,627 ([wide-118](studies/wide-118/README.md)).
+
+The retrained ensemble was then tested once on the held-out repeated scans under the original three criteria, the seventh use of those blocks. It measured 99.6% of the 46,550 lattice spacings against 90.6% for the starter (9.0 points, 8.2 to 10.0) and 97.3% for the first ensemble, with 12 spurious detections against 947 and 391, and all three criteria were met in each of 17 blocks. It is not better everywhere. On 4,848 procedural scenes, where columns are 8 to 14 px apart, it measured 85.0% of spacings against 94.9% for the first ensemble and 87.4% for the starter (run afterwards, no rule). The repository keeps both sets of weights: the first for closely spaced columns, the retrained one (`--wide`) for wider spacing.
 
 ```sh
-python studies/ensemble-118/detect.py image.npy columns.csv   # needs PyTorch, GPU optional
+python studies/ensemble-118/detect.py image.npy columns.csv   # needs PyTorch, GPU optional; add --wide for the retrained weights
 ```
 
 ## Results
@@ -67,7 +69,7 @@ For a quick offline check of the 494 archived file hashes, standard library only
 python -I -B check.py
 ```
 
-With the pinned packages installed, `python verify.py --quick` runs the hash check and the app self-test in under half a minute. `python verify.py` runs all thirteen offline checks behind the numbers above in about eleven minutes, with no network, GPU or abTEM. Several compare rebuilt tables byte for byte and can fail with other NumPy or SciPy versions than the pinned ones (Python 3.14).
+With the pinned packages installed, `python verify.py --quick` runs the hash check and the app self-test in under half a minute. `python verify.py` runs all fifteen offline checks behind the numbers above in about eleven minutes, with no network, GPU or abTEM. Several compare rebuilt tables byte for byte and can fail with other NumPy or SciPy versions than the pinned ones (Python 3.14).
 
 ```sh
 pip install -r requirements.txt
@@ -90,7 +92,7 @@ streamlit run studies/app-118/app.py
 
 - Experimental results are agreement with fitted references. Only the synthetic images and the simulations have known positions.
 - Ten experimental frames carry the first finding. The cutoff finding was checked on three more experimental data sets.
-- The ensemble was registered on two repeated-scan series of bulk SrTiO₃. Its results on the ten frames and on unseen synthetic scenes were run afterwards, without a rule. It is trained on synthetic particle images, and on the Wei images it measures 49.8% of reference spacings against 64.5% for the starter.
+- The ensemble was registered on two repeated-scan series of bulk SrTiO₃. Its results on the ten frames and on unseen synthetic scenes were run afterwards, without a rule. It is trained on synthetic particle images, and on the Wei images it measures 49.8% of reference spacings against 64.5% for the starter. A version retrained over a wider range of column spacings measures 67.3% there and 99.6% on the held-out repeated scans, and loses coverage on closely spaced procedural scenes (85.0% against 94.9%). Neither set of weights is best everywhere, and no rule for choosing between them has been tested.
 - The displacement result is simulation only, for one material, one zone axis and one set of optics.
 - The contribution is a diagnosis, an audit tool, a cutoff rule and a detector. The rule beat the starter as shipped by 1.27 points on procedural images, with more extra detections. On the Wei images and both repeated-scan series it leaves the starter unchanged, so it is not a general remedy.
 - A protocol lock is my own record of the order of work. It cannot be checked independently.

@@ -2,7 +2,7 @@
 
 Rohitdutt Pujari · challenge 1.18 · [Front page](../README.md) · [Study index](../studies/README.md)
 
-`python verify.py --quick` runs only `check.py` and the app self-test (under half a minute). `python verify.py` at the repository root runs all thirteen commands below in order and stops at the first failure. `python verify.py --all` adds the slower checks listed at the end. Install the root `requirements.txt` first. Several checks compare rebuilt tables byte for byte and can fail with other NumPy or SciPy versions.
+`python verify.py --quick` runs only `check.py` and the app self-test (under half a minute). `python verify.py` at the repository root runs all fifteen commands below in order and stops at the first failure. `python verify.py --all` adds the slower checks listed at the end. Install the root `requirements.txt` first. Several checks compare rebuilt tables byte for byte and can fail with other NumPy or SciPy versions.
 
 From the repository root, offline, with Python 3.12 or later. The first command needs only the standard library. The rest need NumPy and SciPy. `studies/evidence-118/verify.py` also needs Matplotlib, and the app self-test needs Matplotlib and Pillow. On the development laptop `studies/rule-118/control.py` takes about two and a half minutes, `studies/ranking-118/verify.py` about four minutes, because it repeats 10,000 resamples, `studies/ranking-frames-118/verify.py` under half a minute, and the other commands under two minutes together. A second machine needed over seven minutes for `control.py`.
 
@@ -19,6 +19,8 @@ python -E -B studies/equivalence-118/verify.py
 python -E -B studies/method-118/verify.py
 python -E -B studies/ensemble-118/verify.py
 python -E -B studies/score-118/verify.py
+python -E -B studies/wide-118/verify.py
+python -E -B studies/wide-118/held_verify.py
 python -E -B studies/app-118/app.py --selftest
 ```
 
