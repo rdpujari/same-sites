@@ -21,7 +21,6 @@ a{color:var(--accent)}
 .links a{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600}
 .links a.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .links a:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-figure{margin:0}
 figure{margin:0 0 18px}
 figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
 figcaption{color:var(--soft);font-size:.92rem;margin-top:8px}
@@ -48,6 +47,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 
 <div class="links">
 <a class="main" href="Summary.pdf">Report (PDF)</a>
+<a href="https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb">Open in Colab</a>
 <a href="https://github.com/rdpujari/same-sites/blob/main/Results.ipynb">Results notebook</a>
 <a href="https://github.com/rdpujari/same-sites">Code and data</a>
 <a href="https://github.com/rdpujari/same-sites/blob/main/docs/Findings.md">Findings in full</a>
@@ -73,7 +73,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <figcaption>Left: one test frame under raw detection, the starter's smoothing and the ensemble with its vote. Middle: error of the measured spacings. Right: error against coverage for three reliability scores.</figcaption>
 </figure>
 <p>Five small networks are trained on synthetic images to return a clean column map. The starter's own finder runs on the mean of their maps, and a detection is kept only if every network shows a peak there. Agreement between the networks is the uncertainty estimate: without the vote, one network alone makes 1,075 spurious detections, more than the starter.</p>
-<p>The test was registered before any held-out frame was scored, and all three criteria were met in each of 17 blocks. A second registered rule was met too: a score built from the spread of a spacing across filter widths ranks spacings 6.9% better than the earlier evidence score, with nothing trained. Run afterwards on the ten experimental frames, the ensemble measured 508 of 514 reference spacings against 455. Those references are fitted, and the networks were trained on synthetic images from the same record, so this is agreement and not an independent test of accuracy. On the Wei images the ensemble measured fewer spacings than the starter.</p>
+<p>The test was registered before any held-out frame was scored, and all three criteria were met in each of 17 blocks. A second registered rule was met too: a score built from the spread of a spacing across filter widths ranks spacings 6.9% better than the earlier evidence score, with nothing trained. Tested again on the interior spacings of the ten experimental frames, it ranks them 9.9% better than the starter's confidence. It does not tell whether a spacing lost to a raised cutoff was real: two rules for that missed their bar of 80% (48.5% and 72.2% of spurious spacings cleared). Run afterwards on the ten experimental frames, the ensemble measured 508 of 514 reference spacings against 455. Those references are fitted, and the networks were trained on synthetic images from the same record, so this is agreement and not an independent test of accuracy. On the Wei images the ensemble measured fewer spacings than the starter.</p>
 
 <h2>The cutoff effect in one formula</h2>
 <p>The starter scales the raw image and then filters it, so its 0.25 cutoff stays on the unfiltered scale. Filtering first gives the same detections as the starter at this cutoff:</p>
@@ -102,13 +102,14 @@ cutoff = min(0.25, t_eq)</code></pre>
 </div>
 
 <h2>Try it</h2>
-<p>The results notebook follows the challenge brief point by point and checks each headline number. The audit app loads the ten experimental frames or an uploaded image and shows the equivalent cutoff, the state of each spacing and the cutoff sweep.</p>
+<p>The results notebook checks each headline number in seconds, locally or in <a href="https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb">Google Colab</a>. To verify all 494 archived file hashes offline with only the Python standard library (about 15 seconds), run <code>python -I -B check.py</code>. The audit app loads the ten experimental frames or an uploaded image and shows the equivalent cutoff, the state of each spacing and the cutoff sweep.</p>
 <figure>
-<img src="app.jpg" width="800" height="500" alt="The cutoff audit app on frame 4 of 10: nominal cutoff 0.25, same cutoff on the filtered scale 0.223, 43 of 52 raw spacings with both ends found, and seven missing here but found at a lower cutoff, with the spacings drawn on the raw and smoothed images.">
-<figcaption>The audit app on one of the ten experimental frames.</figcaption>
+<img src="app.jpg" width="1280" height="742" alt="The cutoff audit app on frame 4 of 10 at cutoff 0.20: filtered-scale cutoff 0.178, 50 of 52 raw spacings kept (+7 against cutoff 0.25), 0 lost to the cutoff, comparing the raw image (74 sites), the starter default at 0.25 (68 sites, seven blue cutoff-sensitive spacings) and the chosen cutoff at 0.20 (73 sites).">
+<figcaption>The audit app on frame 4 of 10 with the peak cutoff lowered from 0.25 to 0.20, recovering all seven cutoff-sensitive spacings.</figcaption>
 </figure>
 <pre><code>git clone https://github.com/rdpujari/same-sites
 cd same-sites
+python -I -B check.py
 pip install -r studies/app-118/requirements.txt
 streamlit run studies/app-118/app.py</code></pre>
 

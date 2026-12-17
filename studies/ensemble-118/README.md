@@ -82,7 +82,19 @@ No rule was set for these. Columns are matched and spacings counted as in [metho
 
 On the ten frames the ensemble measures more spacings than the starter in all ten, and on the 455 spacings both measure its error is 0.112 px against 0.225. The procedural test scenes come from the ladder file of the record. The networks were trained on another file, and no training scene repeats one of these.
 
-**The ensemble does not help on the Wei images.** It measures 4,095 fewer spacings than the starter there. It also makes 28,064 fewer extra detections, so F1 is higher, but a user who needs coverage on those images loses it. Their contrast and sampling are far from the training images.
+**The ensemble does not help on the Wei images.** It measures 4,095 fewer spacings than the starter there. It also makes 28,064 fewer extra detections, so F1 is higher, but a user who needs coverage on those images loses it.
+
+**Where it fails.** The networks were trained on images whose median column spacing lies between 8.1 and 14.3 px (5th to 95th percentile, median 11.2). The ten experimental frames lie inside that range and 65 of the 94 Wei images do not ([wei.py](wei.py), [wei.json](wei.json), run afterwards, no rule):
+
+| Wei images by reference column spacing | Images | Spacings | Starter | Ensemble, vote off | Ensemble with vote |
+|---|---:|---:|---:|---:|---:|
+| Below the training range | 4 | 1,570 | 29.1% | 70.8% | 54.9% |
+| Inside the training range | 29 | 8,420 | 85.9% | 91.7% | 82.8% |
+| Above the training range | 61 | 17,814 | 57.6% | 43.4% | 33.8% |
+
+Two things cost coverage. On the 61 images with wider spacing the mean map loses spacings before any vote (43.4% against the starter's 57.6%). The vote then costs 6 to 16 points in every group; inside the training range it turns a lead over the starter into a small deficit. Spacing is not the whole explanation: the repeated-scan frames have a spacing of about 18 px and the ensemble does well on them.
+
+Resampling an image to the training spacing did not repair this ([rescale.py](rescale.py), [rescale.json](rescale.json), run afterwards, no rule). The spacing was estimated without labels from the starter's own detections, which was within 10% of the reference spacing in 56 of the 94 images. With that estimate 51 images were resampled. Coverage rose from 49.8% to 57.3%, still below the starter's 64.5%, and extra detections rose from 10,563 to 35,576. Resampling with a better estimate of the spacing was not tried.
 
 ## What was tried and dropped
 

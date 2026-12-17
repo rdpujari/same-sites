@@ -4,7 +4,7 @@
 
 Rohitdutt Pujari · FAU Erlangen · Microscopy Hackathon 3, [challenge 1.18](https://github.com/DL4EM/michack3-trustworthy-atoms)
 
-**Start here:** [project page](https://rdpujari.github.io/same-sites/) · [results notebook](Results.ipynb) · [report (PDF)](docs/Summary.pdf) · [findings in full](docs/Findings.md)
+**Start here:** [project page](https://rdpujari.github.io/same-sites/) · [results notebook](Results.ipynb) ([open in Colab](https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb)) · [report (PDF)](docs/Summary.pdf) · [findings in full](docs/Findings.md)
 
 ![Three panels. A: frame 4 raw and after the starter's smoothing, with the seven lost spacings in orange and the six that return when filtering first circled. B: measurable reference spacings against the peak cutoff for raw and smoothed images over ten frames. C: recovered against imposed displacement in simulated SrTiO3 at 3.1 nm.](docs/hero.png)
 
@@ -22,7 +22,7 @@ Five small networks are trained on synthetic images to return a clean column map
 
 The test was registered before any held-out frame was scored. On 85 single frames of SrTiO₃, scored against the mean of 20 other frames of the same field, the ensemble measured 97.3% of the lattice spacings against 90.6% for the starter's smoothing. Spacing error fell from 0.75 to 0.53 px and spurious detections from 947 to 391. A second registered rule was met as well: a reliability score built from the spread of a spacing across filter widths ranks spacings 6.9% better than the earlier evidence score, with nothing trained.
 
-Run afterwards on the ten experimental frames, the ensemble measured 508 of 514 reference spacings against 455, with 30 extra detections against 51. Those references are fitted, and the networks were trained on synthetic images from the same record, so this is agreement and not an independent test of accuracy. On the Wei images the ensemble measured fewer spacings than the starter, so it is not a general remedy either.
+Run afterwards on the ten experimental frames, the ensemble measured 508 of 514 reference spacings against 455, with 30 extra detections against 51. Those references are fitted, and the networks were trained on synthetic images from the same record, so this is agreement and not an independent test of accuracy. On the Wei images the ensemble measured fewer spacings than the starter, so it is not a general remedy either. Most of that loss is in the 61 images whose column spacing is wider than the 8 to 14 px of the training images: 33.8% against 57.6% there, and 82.8% against 85.9% inside that range. Spacing is not the whole explanation, since the repeated-scan frames are at about 18 px, and resampling with a label-free estimate of the spacing did not repair it ([details](studies/ensemble-118/README.md)).
 
 ```sh
 python studies/ensemble-118/detect.py image.npy columns.csv   # needs PyTorch, GPU optional
@@ -34,14 +34,14 @@ python studies/ensemble-118/detect.py image.npy columns.csv   # needs PyTorch, G
 |---|---|---|
 | Smoothing loses measurements that the detection score hides | 32 of 482 spacings lost on ten frames that all pass F1 | [evidence-118](studies/evidence-118/README.md), [benchmark](docs/Benchmark.md) |
 | A denoising ensemble with a member vote measures more spacings than the starter's smoothing, with lower error and fewer spurious detections | On 85 held-out repeated-scan frames: 97.3% against 90.6% of 46,550 lattice spacings (6.7 points, 95% interval 5.7 to 7.8), error 0.53 against 0.75 px, spurious 391 against 947, by a criterion set in advance. Without the vote one network has 1,075 spurious detections | [ensemble-118](studies/ensemble-118/README.md) |
-| A training-free score ranks the remaining spacings better | Filter-bank spread plus the evidence score: 6.9% lower error across rejection levels than the evidence score alone (registered bar 5%). The gain is in ordering real spacings by error. It does not flag false ones better | [ensemble-118](studies/ensemble-118/README.md) |
+| A training-free score ranks the remaining spacings better | Filter-bank spread plus the evidence score: 6.9% lower error across rejection levels than the evidence score alone (registered bar 5%). The gain is in ordering real spacings by error. It does not flag false ones better. On the 306 interior spacings of the ten experimental frames it is 9.9% better than the starter's confidence (registered rule met, agreement with fitted references) | [ensemble-118](studies/ensemble-118/README.md), [score-118](studies/score-118/README.md) |
 | Filtering first is the starter at another cutoff, which the image alone gives | Identical detections in 10 of 10 frames, 94 of 94 Wei images, 525 of 525 repeated-scan frames and 4,832 of 4,842 synthetic images | [rule-118](studies/rule-118/README.md), [equivalence-118](studies/equivalence-118/README.md) |
 | Run at the smaller of 0.25 and that cutoff, the starter measures more spacings than as shipped | On 10,000 synthetic images not scored before: 87.5% against 86.2% of reference spacings (1.27 points, 95% interval 1.22 to 1.32), by a criterion set in advance. Extra detections rose from 3,415 to 6,416. The rule is filtering first in 9,961 of those images | [method-118](studies/method-118/README.md) |
 | A Ti-only displacement is under-read in simulation. A whole-column one reads true | 0.78 at 3.1 nm and 0.61 to 0.71 beyond. The whole column reads within 1.3% | [physics-118](studies/physics-118/README.md), [convergence-118](studies/convergence-118/README.md) |
 | Spurious spacings can be flagged without labels | On repeated scans, 98.4% of real spacings kept and 97.0% of spurious ones cleared at the starter's cutoff | [repeat-118](studies/repeat-118/README.md) |
 | The cutoff effect can be audited on any image | An app shows the equivalent cutoff, the state of each spacing and the cutoff sweep | [app-118](studies/app-118/README.md) |
 
-Some registered rules were missed. Among the studies above, median and Wiener filters did not beat Gaussian smoothing ([denoisers-118](studies/denoisers-118/README.md)). At a raised cutoff the label-free score cleared 64.0% of spurious spacings against a bar of 80%. The phonon convergence rule was missed narrowly. These and six more questions are in [Findings in full](docs/Findings.md) and the [study index](studies/README.md).
+Some registered rules were missed. Among the studies above, median and Wiener filters did not beat Gaussian smoothing ([denoisers-118](studies/denoisers-118/README.md)). At a raised cutoff the evidence score cleared 64.0% of spurious spacings against a bar of 80%; the newer combined score cleared 48.5%, and a rule that also reads the networks 72.2% ([score-118](studies/score-118/README.md)). The phonon convergence rule was missed narrowly. These and six more questions are in [Findings in full](docs/Findings.md) and the [study index](studies/README.md).
 
 In multislice simulation of SrTiO₃ with thermal motion, a Ti-only shift of 10 pm reads 0.78 of its size at 3.1 nm, because oxygen shares the projected column. Ti and O moved together read back within 1.3%. This comes before any enhancement and applies to every detector here.
 
@@ -59,23 +59,32 @@ cutoff = min(0.25, t_eq)                             # the rule tested in studie
 
 ## Run it
 
-[Results.ipynb](Results.ipynb) is an executed notebook that follows the challenge brief point by point: which methods preserve detection and position accuracy, where they fail, and whether confidence identifies the failures. It reads saved result files and checks each headline number, so it runs in seconds.
+[Results.ipynb](Results.ipynb) follows the challenge brief point by point: which methods preserve detection and position accuracy, where they fail, and whether confidence identifies the failures. It reads saved result files and checks each headline number in seconds, locally or in [Google Colab](https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb).
+
+For a quick offline check of the 494 archived file hashes, standard library only (about 15 seconds):
+
+```sh
+python -I -B check.py
+```
+
+With the pinned packages installed, `python verify.py --quick` runs the hash check and the app self-test in under half a minute. `python verify.py` runs all thirteen offline checks behind the numbers above in about eleven minutes, with no network, GPU or abTEM. Several compare rebuilt tables byte for byte and can fail with other NumPy or SciPy versions than the pinned ones (Python 3.14).
 
 ```sh
 pip install -r requirements.txt
+python verify.py --quick
 python verify.py
 ```
 
-`verify.py` runs twelve offline checks in about eleven minutes. They verify 494 archived file hashes and rebuild the tables behind the numbers above. They need no network, GPU or abTEM. Several compare tables byte for byte, so they can fail with other NumPy or SciPy versions than the pinned ones (Python 3.14).
+The audit app loads the ten experimental frames or an uploaded image and shows the equivalent cutoff, the state of each spacing and the cutoff sweep.
 
-The audit app has its own environment:
+![The cutoff audit app on frame 4 of 10 at cutoff 0.20: filtered-scale cutoff 0.178, 50 of 52 raw spacings kept (+7 against cutoff 0.25), 0 lost to the cutoff, comparing the raw image (74 sites), the starter default at 0.25 (68 sites, seven blue cutoff-sensitive spacings) and the chosen cutoff at 0.20 (73 sites).](docs/app.jpg)
 
 ```sh
 pip install -r studies/app-118/requirements.txt
 streamlit run studies/app-118/app.py
 ```
 
-It loads the ten experimental frames or an uploaded image and shows the equivalent cutoff, the state of each spacing and the cutoff sweep. [All checks](docs/Verify.md) · [Repeat inference and scoring](docs/Reproduce.md) · [App guide](studies/app-118/README.md)
+[All checks](docs/Verify.md) · [Repeat inference and scoring](docs/Reproduce.md) · [App guide](studies/app-118/README.md)
 
 ## Limits
 
@@ -100,7 +109,7 @@ Three studies here trace to Valency MCP searches. A citation search returned Li 
 | `verify.py`, `check.py`, `requirements.txt` | The offline checks and their pinned packages |
 | [`NOTICE.md`](NOTICE.md), [`RELEASE.md`](RELEASE.md) | Third-party licences, and what changed for this release |
 
-The baseline evaluation of the challenge task is archived in `studies/benchmark/` and summarised on [the benchmark page](docs/Benchmark.md). Its video and PDF carry earlier numbers than this page. Frames are numbered from 1 here. The archived benchmark counts from 0.
+The baseline evaluation in `studies/benchmark/` began before the hackathon launch and is archived as written; the later studies followed the launch. It is summarised on [the benchmark page](docs/Benchmark.md), and its video and PDF carry earlier numbers than this page. Frames are numbered from 1 here. The archived benchmark counts from 0.
 
 ## Licence, data and contributions
 
