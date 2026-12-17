@@ -40,3 +40,11 @@ python -E -B studies/smoothing-118/verify.py
 python -E -B studies/uncertainty/verify.py
 python -E -B studies/trust-118/app.py --selftest
 ```
+
+## The results notebook
+
+`Results.ipynb` at the repository root reads the saved result files and asserts each headline number. It scores nothing again, and `verify.py` does not run it. It needs Jupyter in addition to the pinned packages:
+
+```
+jupyter nbconvert --to notebook --execute Results.ipynb --output executed.ipynb
+```

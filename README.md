@@ -41,7 +41,9 @@ pip install -r requirements.txt
 python verify.py
 ```
 
-`verify.py` runs ten checks in about eight minutes. The baseline evaluation is also an [executed notebook](studies/benchmark/evidence/atoms/Same%20Sites.ipynb). They verify 494 archived file hashes and rebuild the tables behind the numbers above from saved files. Several compare the rebuilt tables byte for byte, so they can fail with other NumPy or SciPy versions.
+`verify.py` runs ten checks in about eight minutes. They verify 494 archived file hashes and rebuild the tables behind the numbers above from saved files. Several compare the rebuilt tables byte for byte, so they can fail with other NumPy or SciPy versions.
+
+[Results.ipynb](Results.ipynb) is an executed notebook with the main tables and figures of the 16 and 17 December studies. It reads the saved result files and checks each headline number. The baseline evaluation has [its own notebook](studies/benchmark/evidence/atoms/Same%20Sites.ipynb).
 
 The app pins newer packages and is best installed in its own environment:
 
