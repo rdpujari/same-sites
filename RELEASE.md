@@ -34,7 +34,7 @@ First 16 hex digits of the SHA-256 before and after.
 | `studies/app-118/README.md` | `c9c4d057cf298e5d` | `98f4ca32ffa6bf9b` |
 | `studies/evidence-118/README.md` | `177b14499df171e9` | `90cc0c1a313fff67` |
 | `studies/smoothing-118/README.md` | `1ef3ab838a93eb52` | `f0575d6733626e00` |
-| `README.md` | `dfdf2c428af4e607` | `82363625182fe747` |
+| `README.md` | `dfdf2c428af4e607` | `de42016b16dbb9f0` |
 | `CITATION.cff` | `e79b994c9373cd61` | `ce7838fb4d7f7ebf` |
 | `docs/Valency.md` | `9fbf054d282a3208` | `126e68b74810a9e2` |
 | `check.py` | `f4fe023b01b963f8` | `ac798b0a6edd0808` |
@@ -56,7 +56,8 @@ First 16 hex digits of the SHA-256 before and after.
 - `docs/Reproduce.md`: a note that three folder checks need receipts the public copy leaves out.
 - `README.md`: the check count corrected to ten, links to the results notebook and the executed baseline notebook added and the link to the video subtitles removed.
 - `docs/Summary.pdf` is new: the two-page summary submitted with the entry, linked from the top of `README.md`.
-- `Results.ipynb` is new: an executed notebook that reads saved result files and asserts the headline numbers. `docs/Verify.md` says how to run it.
+- `Results.ipynb` is new: an executed notebook that reads saved result files and asserts the headline numbers. It follows the challenge brief point by point and also reads tables of the archived benchmark, which it labels as prior work. `docs/Verify.md` says how to run it.
+- `README.md` was then shortened: the results table keeps five rows and links to `docs/Findings.md` for the rest, the notebook and the summary are named first, and the video and PDF in `studies/benchmark/` are labelled as the 15 December versions.
 - `studies/app-118/README.md`, `studies/rule-118/README.md`: the word "Private" removed from the dated header.
 - `studies/physics-118/thermal/logs/null-118001-4.err`: the user folder in 13 local paths of a traceback replaced by `<user>`. The file is in no lock.
 

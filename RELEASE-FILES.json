@@ -1,5 +1,5 @@
 {
- "built_from_commit": "f3a59e784a9481146c518c1dcc4e37803cacdd1c",
+ "built_from_commit": "a89a8147c9080774e5808a15854777ce2794263e",
  "excluded": [
   "fallback/",
   "studies/pitch/",
@@ -16,9 +16,9 @@
   "CITATION.cff": "ce7838fb4d7f7ebf7904cd6b255598c933e45807c3b8cab80436f04db5587830",
   "LICENSE": "6792c6a64f0edaaaa58d3778844d587580a6d7ad609dfc38e7d14b3122aa66e5",
   "NOTICE.md": "7ddcb68fda3f43586d6acb39f080a669449b23682f781bc0aa9a26389c23e859",
-  "README.md": "82363625182fe747beeb0aac95043be46eb70b453053d7282e343a68027f5a66",
-  "RELEASE.md": "a753e19954a323248749c21d4e17680bc531aaf25d621b090b0814096fa35d95",
-  "Results.ipynb": "3b51ed368e6cb1b78eee2ab2a49d491954da34987d1126db38ae077885b5946f",
+  "README.md": "de42016b16dbb9f0e41612dc3a67442f3b92740ea2240444d2df181749d0c083",
+  "RELEASE.md": "281530a763af7190070bf1cd90a9a6ffb81bb8f467ecaacdcfcb815f97810f27",
+  "Results.ipynb": "784a9f173dac42bf17d8cc5df0a03699b290eec551f34a09d49b22bba73616a4",
   "check.py": "ac798b0a6edd0808c481dab393149325e89b65530c58c983a953d76f8ea63ac3",
   "docs/Benchmark.md": "aabf885e2499e71347117e03993d70ee53cf7782f9692bf9dd1e688244f7f8c3",
   "docs/Findings.md": "bc6bf709ed4ba843e86f3fed60c9241dc9d1c283e413daacfe342d0a1ae031f9",
@@ -26,7 +26,7 @@
   "docs/Summary.pdf": "7a76c7c7383b75e0c69e1f12f0401d73b6429e3d0f2aa9b403544d2af0d3f333",
   "docs/Timeline.md": "b44bb9684d3fd29ba984fbcf58f723b31af78cde894a17f6407eb2483c41a3c8",
   "docs/Valency.md": "126e68b74810a9e2bc2f7108a8b406bbd4a5328c163bc8f66d86b59a5176da9a",
-  "docs/Verify.md": "26e958c7e8dc506558c1065cb46527d8706ee31108200cc8e19e370b9e46f887",
+  "docs/Verify.md": "7f7d81394edf464ca8431a8d41db06d1eecaffd29bca1291591ab36f6d922855",
   "docs/figure.py": "a54fb903c28fe687529ae49b9b5696c2b2b709073afe44ea12aa5f765ef974b6",
   "docs/hero.json": "d778ac90bfef7a9d1424f85d8ac205502fd35b6a66f026e06ba8b3f0f42ccfc5",
   "docs/hero.png": "d418fc4074117c398729f2cc572bf01aecefd29a9c3387a7b46ccb9bdfe3a74b",
