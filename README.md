@@ -43,7 +43,7 @@ python studies/ensemble-118/detect.py image.npy columns.csv   # needs PyTorch, G
 | Spurious spacings can be flagged without labels | On repeated scans, 98.4% of real spacings kept and 97.0% of spurious ones cleared at the starter's cutoff | [repeat-118](studies/repeat-118/README.md) |
 | The cutoff effect can be audited on any image | An app shows the equivalent cutoff, the state of each spacing and the cutoff sweep | [app-118](studies/app-118/README.md) |
 
-Some registered rules were missed. Among the studies above, median and Wiener filters did not beat Gaussian smoothing ([denoisers-118](studies/denoisers-118/README.md)). At a raised cutoff the evidence score cleared 64.0% of spurious spacings against a bar of 80%; the newer combined score cleared 48.5%, and a rule that also reads the networks 72.2% ([score-118](studies/score-118/README.md)). The phonon convergence rule was missed narrowly. These and six more questions are in [Findings in full](docs/Findings.md) and the [study index](studies/README.md).
+Some registered rules were missed. Among the studies above, median and Wiener filters did not beat Gaussian smoothing ([denoisers-118](studies/denoisers-118/README.md)). At a raised cutoff the evidence score cleared 64.0% of spurious spacings against a bar of 80%; the newer combined score cleared 48.5%, and a rule that also reads the networks 72.2% ([score-118](studies/score-118/README.md)). A different kind of rule then met that bar, which the three had missed at their registered thresholds: a lost spacing is kept when the retrained ensemble has a detection within 2.25 px of both of its raw peaks. On the same sealed blocks it cleared 96.5% of the 1,229 spurious losses (94.9 to 97.9) and kept 96.8% of the 5,908 real ones, 2.2 points fewer than the evidence score. Given the same retention afterwards, the best of the three rules cleared 81.9%. It is a detector used as a judge and not a score, its radius was chosen on two development blocks, at 2.0 px it would have missed, and this was the eighth use of those blocks ([judge-118](studies/judge-118/README.md)). The phonon convergence rule was missed narrowly. These and six more questions are in [Findings in full](docs/Findings.md) and the [study index](studies/README.md).
 
 In multislice simulation of SrTiO₃ with thermal motion, a Ti-only shift of 10 pm reads 0.78 of its size at 3.1 nm, because oxygen shares the projected column. Ti and O moved together read back within 1.3%. This comes before any enhancement and applies to every detector here.
 
@@ -69,7 +69,7 @@ For a quick offline check of the 494 archived file hashes, standard library only
 python -I -B check.py
 ```
 
-With the pinned packages installed, `python verify.py --quick` runs the hash check and the app self-test in under half a minute. `python verify.py` runs all fifteen offline checks behind the numbers above in about eleven minutes, with no network, GPU or abTEM. Several compare rebuilt tables byte for byte and can fail with other NumPy or SciPy versions than the pinned ones (Python 3.14).
+With the pinned packages installed, `python verify.py --quick` runs the hash check and the app self-test in under half a minute. `python verify.py` runs all sixteen offline checks behind the numbers above in about eleven minutes, with no network, GPU or abTEM. Several compare rebuilt tables byte for byte and can fail with other NumPy or SciPy versions than the pinned ones (Python 3.14).
 
 ```sh
 pip install -r requirements.txt
