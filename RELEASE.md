@@ -34,9 +34,9 @@ First 16 hex digits of the SHA-256 before and after.
 | `studies/app-118/README.md` | `c9c4d057cf298e5d` | `98f4ca32ffa6bf9b` |
 | `studies/evidence-118/README.md` | `177b14499df171e9` | `90cc0c1a313fff67` |
 | `studies/smoothing-118/README.md` | `1ef3ab838a93eb52` | `f0575d6733626e00` |
-| `README.md` | `dfdf2c428af4e607` | `4333b401285e4045` |
+| `README.md` | `dfdf2c428af4e607` | `87e9c81788eca27a` |
 | `CITATION.cff` | `e79b994c9373cd61` | `ce7838fb4d7f7ebf` |
-| `docs/Valency.md` | `9fbf054d282a3208` | `d6fa72837da33a69` |
+| `docs/Valency.md` | `9fbf054d282a3208` | `095e70ebe27a1c90` |
 | `check.py` | `f4fe023b01b963f8` | `ac798b0a6edd0808` |
 | `docs/Reproduce.md` | `797236035bbbc44c` | `155f8726289ed9fc` |
 | `docs/figure.py` | `c7d4079d350951b2` | `a54fb903c28fe687` |

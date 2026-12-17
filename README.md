@@ -26,7 +26,7 @@ In multislice simulation of SrTiO₃ with thermal motion, a Ti-only shift of 10 
 | Spurious spacings can be flagged without labels | On repeated scans, 98.4% of real spacings kept and 97.0% of spurious ones cleared at the starter's cutoff | [repeat-118](studies/repeat-118/README.md) |
 | The cutoff effect can be audited on any image | An app shows the equivalent cutoff, the state of each spacing and the cutoff sweep | [app-118](studies/app-118/README.md) |
 
-Three registered rules were missed. Median and Wiener filters did not beat Gaussian smoothing ([denoisers-118](studies/denoisers-118/README.md)). At a raised cutoff the label-free score cleared 64.0% of spurious spacings against a bar of 80%. The phonon convergence rule was missed narrowly. These and six more questions are in [Findings in full](docs/Findings.md) and the [study index](studies/README.md).
+Some registered rules were missed. Among the studies above, median and Wiener filters did not beat Gaussian smoothing ([denoisers-118](studies/denoisers-118/README.md)). At a raised cutoff the label-free score cleared 64.0% of spurious spacings against a bar of 80%. The phonon convergence rule was missed narrowly. These and six more questions are in [Findings in full](docs/Findings.md) and the [study index](studies/README.md).
 
 The equivalent cutoff needs only the image:
 
@@ -81,7 +81,7 @@ Three studies here trace to Valency MCP searches. A citation search returned Li 
 | `verify.py`, `check.py`, `requirements.txt` | The offline checks and their pinned packages |
 | [`NOTICE.md`](NOTICE.md), [`RELEASE.md`](RELEASE.md) | Third-party licences, and what changed for this release |
 
-The baseline evaluation of the challenge task is archived in [`studies/benchmark/`](studies/benchmark/README.md). Its video and PDF carry earlier numbers than this page. Frames are numbered from 1 here. The archived benchmark counts from 0.
+The baseline evaluation of the challenge task is archived in `studies/benchmark/` and summarised on [the benchmark page](docs/Benchmark.md). Its video and PDF carry earlier numbers than this page. Frames are numbered from 1 here. The archived benchmark counts from 0.
 
 ## Licence, data and contributions
 

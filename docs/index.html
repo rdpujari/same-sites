@@ -63,7 +63,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="card"><div class="n">32 of 482</div><h3>Smoothing loses spacings the score hides</h3><p>On ten experimental frames that all pass the F1 test, 32 of the 482 spacings measurable on the raw images lose an endpoint. Agreement with the fitted references improves at the same time, from 0.374 to 0.222 px.</p></div>
 <div class="card"><div class="n">0.25 → 0.22</div><h3>Filtering first is the starter at another cutoff</h3><p>The equivalent cutoff comes from the image alone. It is about 0.22 on the ten frames and 0.28 to 0.30 on three other experimental data sets, so one nominal cutoff is a different operating point on each.</p></div>
 <div class="card"><div class="n">0.78</div><h3>A Ti-only shift is under-read</h3><p>In multislice simulation of SrTiO₃ with thermal motion, a 10 pm Ti displacement reads 0.78 of its size at 3.1 nm, because oxygen shares the projected column. Ti and O moved together read back within 1.3%.</p></div>
-<div class="card"><div class="n">98.4% · 97.0%</div><h3>Spurious spacings flagged without labels</h3><p>Against repeated scans of bulk SrTiO₃, an evidence score keeps 98.4% of real spacings and clears 97.0% of spurious ones at the starter's cutoff.</p></div>
+<div class="card"><div class="n">98.4% · 97.0%</div><h3>Spurious spacings flagged without labels</h3><p>Against repeated scans of bulk SrTiO₃, an evidence score keeps 98.4% of real spacings and clears 97.0% of spurious ones at the starter's cutoff. At a raised cutoff it cleared 64.0%, short of the 80% bar set in advance.</p></div>
 </div>
 
 <h2>The cutoff effect in one formula</h2>
@@ -84,7 +84,7 @@ t_eq = (lo2 + 0.25 * (hi2 - lo2) - lo) / (hi - lo)</code></pre>
 <thead><tr><th>Search</th><th>What it returned</th><th>What it changed</th></tr></thead>
 <tbody>
 <tr><td>Papers citing Wei et al.</td><td><a href="https://arxiv.org/abs/2501.08465">Li et al.</a></td><td>A count-difference control. Matching coordinates kept 3,597 passing images and plain counting kept 3,599, so matching earned no credit for image selection.</td></tr>
-<tr><td>Repeated acquisitions and registration</td><td><a href="https://doi.org/10.18126/1H93-N56I">Zhang et al.</a></td><td>A separate 500-frame SrTiO₃ series, used to test whether an error radius transfers to a new acquisition.</td></tr>
+<tr><td>Repeated acquisitions and registration</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/33222719/">Zhang et al.</a></td><td>A separate 500-frame SrTiO₃ series, used to test whether an error radius transfers to a new acquisition.</td></tr>
 <tr><td>Statistical detection of atomic columns</td><td><a href="https://doi.org/10.1016/j.ultramic.2019.02.003">Fatermans, Van Aert and den Dekker</a></td><td>The evidence score in the repeated-scan study, a least-squares comparison of models with different numbers of columns.</td></tr>
 </tbody>
 </table>

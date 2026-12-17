@@ -22,9 +22,9 @@ This result concerns image selection. A count alone cannot identify which column
 
 [Original evaluation plan](../studies/benchmark/evidence/atoms/Confirmation.md) · [Count calculation](../studies/benchmark/evidence/atoms/diagnostics.py) · [Pooled and per-noise counts](../studies/benchmark/checks/rankings.csv) · [Scene bootstrap](../studies/benchmark/checks/recalculation.json)
 
-## Two searches that led to an experiment
+## Searches that led to an experiment
 
-Two Valency searches can be traced to a test in this repository.
+These Valency searches can be traced to a test in this repository.
 
 | Search | What it returned | What it changed |
 |---|---|---|
