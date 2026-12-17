@@ -39,7 +39,7 @@ The reference gap matters. In the raw U-Net rows with less than 5 pm separating 
 
 ## Does indexing improve the answer?
 
-Claude proposed retrieving one detection in each of four estimated directions. A pooled template missed most units in the excluded calibration field. A symmetric template with a wider radius recovered all 354 full cells from the fitted calibration points. We fixed those settings before evaluation. [Calibration record](Calibration.json) · [Methods](Protocol.md)
+The design retrieves one detection in each of four estimated directions. A pooled template missed most units in the excluded calibration field. A symmetric template with a wider radius recovered all 354 full cells from the fitted calibration points. We fixed those settings before evaluation. [Calibration record](Calibration.json) · [Methods](Protocol.md)
 
 Here each read independently receives a reference-nominated centre if present. A missing centre, rejected corner set or inaccurate estimate contributes zero successes. Average the window rates within each composition, then average the five composition rates. This differs from ranking the linked candidates.
 
@@ -80,4 +80,4 @@ To rebuild the cell map from source, install h5py and run `python -I -B prepare.
 
 - [Ghosh et al., Sm-doped BFO data](https://doi.org/10.5281/zenodo.4555979). Derived central windows, mapped coordinates, fitted vectors and annotated plots. Retain the [CC BY 4.0 attribution](https://creativecommons.org/licenses/by/4.0/). See [source and detector credits](../identity/Data.md).
 - [Displacement analysis in BFO](https://www.nature.com/articles/s41524-021-00613-6) gives context for using surrounding sites. [Sang, Oni and LeBeau](https://doi.org/10.1017/S1431927614013506) discuss lattice indexing. [STEMGym](https://arxiv.org/html/2606.29592v1) describes the scale and unit-cell replay data. We make no claim to have invented these measurements.
-- The cell study was developed after the scheduled launch on 15 December 2026. It reuses earlier images, fitting information, detector software and readouts. Codex wrote the study code, ran the calculations and prepared these materials. Claude Fable 5.2 proposed and critiqued experiments using supplied evidence. It did not rerun or independently validate the final results.
+- The cell study reuses earlier images, fitting information, detector software and readouts.

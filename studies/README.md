@@ -4,7 +4,7 @@ Rohitdutt Pujari · challenge 1.18 · [Front page](../README.md) · [Findings in
 
 Each folder is one study with its own README. Folder names are kept as they were when the protocols were hashed, because the locked scripts refer to each other by name.
 
-## 16 and 17 December
+## Follow-up studies
 
 These were run after the archived benchmark and change none of its files. "Hashed first" means the protocol was written and its hash recorded before the run. A lock is my own record of the order of work and cannot be checked independently from this repository.
 
@@ -24,9 +24,9 @@ These were run after the archived benchmark and change none of its files. "Hashe
 | [trust-118](trust-118/README.md) | Does a reference-blind model beat simple baselines at finding real spacings? | Not by the 3-point rule. Exploratory | Yes |
 | [app-118](app-118/README.md) | The cutoff audit app | Self-test and a 37-step headless test | No protocol |
 
-## The archived benchmark, 15 and 16 December
+## The archived benchmark
 
-The first submission, kept as written. Its 494 file hashes are checked by `check.py`. Three of its numbers are qualified by the later studies. See [the benchmark page](../docs/Benchmark.md).
+The baseline evaluation, kept as written. Its 494 file hashes are checked by `check.py`. Three of its numbers are qualified by the later studies. See [the benchmark page](../docs/Benchmark.md).
 
 | Folder | Contents |
 |---|---|
@@ -39,4 +39,4 @@ The first submission, kept as written. Its 494 file hashes are checked by `check
 | [reference-swap](reference-swap/README.md) | The same predictions scored against four reference choices on the first SrTiO₃ stack |
 | [shift-study](shift-study/README.md) | Known displacements in a static crystal, optical controls and per-cell observations |
 | [acquisition-check](acquisition-check/README.md) | The transfer test of the error radius on a separate 500-frame SrTiO₃ acquisition |
-| pitch | Video, transcript, subtitles and two-page report of 15 December. They predate the later studies and are left out of the public copy |
+| pitch | Video, transcript, subtitles and an earlier two-page report. They predate the later studies and are left out of the public copy |

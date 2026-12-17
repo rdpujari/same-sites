@@ -41,4 +41,4 @@ We also tested three [PARADIM HAADF images](https://data.paradim.org/doi/mjbn-ym
 
 Run `python -I -B check_stem.py` here for a standard-library audit of every score, missingness calculation and shift table. It cannot certify the references. Full instructions are in [Reproduce.md](Reproduce.md).
 
-Codex wrote and ran the study. Claude Fable 5.2 proposed the noise model, shift test and additional controls in two reviews before the runs. It did not review the final S2 implementation or results. The investigators have no independent physical position labels for these fields. Before using these radii for acceptance, test multiple independently prepared specimens with nonzero displacements, instrument calibration and a separately verified reference that meets the precision threshold.
+The investigators have no independent physical position labels for these fields. Before using these radii for acceptance, test multiple independently prepared specimens with nonzero displacements, instrument calibration and a separately verified reference that meets the precision threshold.

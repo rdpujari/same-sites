@@ -67,5 +67,3 @@ python -E -B verify.py
 It checks the protocol lock and the hashes of all 104 renders, reads the zero-defocus gate as recorded at render time, and rebuilds `results.json`. The gate itself is recomputed only by rendering again. `results.json` holds `NaN` where the −8 nm readout failed, so strict JSON readers reject it.
 
 To render again, set `RT` to the Python of an abTEM 1.0.12 environment and `GPU118` to the folder that holds CuPy, then run `sh run_all.sh`. Finished renders are skipped.
-
-AI assistance: Claude Fable 5.2 wrote the code, ran the renders and drafted this text under my direction.

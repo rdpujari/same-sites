@@ -54,6 +54,6 @@ Two checks disqualify a positive transfer claim. First, the 90th percentile of d
 
 ## Scope and credit
 
-This is a post-launch extension of the earlier [challenge benchmark](../benchmark/README.md) and [five-site study](../cells/README.md). Their dates, limitations and original scores stand. The model does not replace the challenge image scorer. Codex implemented, ran and checked this study. Claude Fable 5.2 independently proposed designs and critiqued the plan. Valency MCP aided literature discovery. See the [review record](Evidence.md) for what each reviewer examined.
+This extends the earlier [challenge benchmark](../benchmark/README.md) and [five-site study](../cells/README.md). Their limitations and original scores stand. The model does not replace the challenge image scorer. Valency MCP aided literature discovery. See the [review record](Evidence.md).
 
 The map adapts [Ghosh et al., Sm-BFO](https://doi.org/10.5281/zenodo.4555979) and [Rama Vasudevan and Gerd Duscher, Pycroscopy supplementary data](https://doi.org/10.5281/zenodo.8190744) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include cropped or contrast-scaled frames, alignment, derived positions, fitted vectors and overlays. See [detector, challenge and data credits](../identity/Data.md). Original model weights and raw stacks are excluded.

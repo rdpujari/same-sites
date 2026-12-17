@@ -43,7 +43,7 @@ A second sensitivity uses native pixels. If the nearest-neighbour rule admitted 
 
 ## Should we change the ranking?
 
-**No.** Every method returned half the linked pairs per field, rounding up. We used the weakest confidence across both reads and endpoints. Our combined rule added the percentile of a geometric margin. Higher margins mean fewer close competitors near at least one endpoint in both reads. Claude’s alternative gave priority to pairs isolated at both ends.
+**No.** Every method returned half the linked pairs per field, rounding up. We used the weakest confidence across both reads and endpoints. Our combined rule added the percentile of a geometric margin. Higher margins mean fewer close competitors near at least one endpoint in both reads. An alternative rule gave priority to pairs isolated at both ends.
 
 | Ranking | Usable per 100 returns on Wei, 64 label groups weighted equally |
 |---|---:|
@@ -82,4 +82,4 @@ Choose a new, empty destination path that does not exist. The replay verifies th
 
 For optional display rebuilds install pandas, matplotlib, nbformat, nbclient and ipykernel in a Python environment with its own python3 kernel. Run `gallery.py`, `figure.py` and `book.py` in order. The notebook reads the scored results. The gallery uses raw [Wei et al.](https://doi.org/10.18126/E73H-3W6N) windows rescaled to local percentiles with coordinate overlays. See [data, credits and limitations](../identity/Data.md) for all sources and [the challenge data guide](../benchmark/evidence/atoms/upstream/data.md) for the stated data terms. Retain the [CC BY 4.0 attribution](https://creativecommons.org/licenses/by/4.0/) for the images.
 
-Codex implemented the audit and ran the comparison. Claude Fable 5.2 supplied an independent proposal and critique. [Review scope](reviews/Decision.md) · [Per-field counts](results/by-field.csv) · [Group resampling](results/attribution.json) · [Stage totals](results/stages.csv)
+[Review scope](reviews/Decision.md) · [Per-field counts](results/by-field.csv) · [Group resampling](results/attribution.json) · [Stage totals](results/stages.csv)

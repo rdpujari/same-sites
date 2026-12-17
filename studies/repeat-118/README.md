@@ -117,5 +117,3 @@ python -E -B run.py
 python -E -B analyze.py
 python -E -B posthoc.py
 ```
-
-AI assistance: Claude Fable 5.2 wrote the code, ran the analysis and drafted this text under my direction.

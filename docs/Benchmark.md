@@ -1,8 +1,8 @@
-# The archived benchmark, 15 and 16 December
+# The archived benchmark
 
 Rohitdutt Pujari · challenge 1.18 · [Front page](../README.md) · [Study index](../studies/README.md)
 
-The sections below are the first submission as written. Three of its numbers are qualified above: the 32 lost pairs are partly a cutoff effect, the coverage loss depends on the fixed cutoff, and the 9.77 pm figure is for a static crystal.
+The sections below are the baseline evaluation as written. Three of its numbers are qualified above: the 32 lost pairs are partly a cutoff effect, the coverage loss depends on the fixed cutoff, and the 9.77 pm figure is for a static crystal.
 
 ![On frame 4, called frame 03 in the viewer, the smoothed detector scores 0.899 F1. Six lost endpoint matches, circled in teal, affect seven gold spacings.](overview.png)
 

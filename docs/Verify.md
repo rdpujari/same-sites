@@ -48,3 +48,7 @@ python -E -B studies/trust-118/app.py --selftest
 ```
 jupyter nbconvert --to notebook --execute Results.ipynb --output executed.ipynb
 ```
+
+## Frame numbers
+
+Frames are numbered from 1 here and in the apps. The archived benchmark, its viewer, `check.py` and the video count from 0. Their "frame 03" is frame 4 here, file `particlelocseg-experimental-00003-original`. The archived files are hash-locked, so they keep their numbering.

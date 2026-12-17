@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Sites: atomic-column spacings after smoothing</title>
+<meta name="description" content="A smoothed STEM image can pass the detection test and still lose atomic spacings. Part of that loss comes from where a fixed peak cutoff lands after filtering.">
+<style>
+:root{--bg:#fbfbf9;--ink:#1b1f24;--soft:#57606a;--line:#d9dde2;--card:#ffffff;--accent:#0b5cad;--accent-ink:#ffffff;--num:#b4450b}
+@media (prefers-color-scheme:dark){:root{--bg:#12151a;--ink:#e8eaed;--soft:#a3acb7;--line:#2c333c;--card:#1a1f26;--accent:#6cb0f5;--accent-ink:#0b1620;--num:#f0a35e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:48px 22px 72px}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 14px;letter-spacing:-0.02em}
+h2{font-size:1.45rem;margin:56px 0 14px;letter-spacing:-0.01em}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.lead{font-size:1.25rem;line-height:1.5;max-width:44em}
+.by{color:var(--soft);margin:18px 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.links a{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600}
+.links a.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.links a:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+figure{margin:0}
+figure{margin:0 0 18px}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{color:var(--soft);font-size:.92rem;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 8px}
+.card .n{font-size:1.7rem;font-weight:700;color:var(--num);line-height:1.2;font-variant-numeric:tabular-nums}
+.card h3{font-size:1.02rem;margin:6px 0 6px}
+.card p{font-size:.95rem;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+ul{padding-left:20px;margin:0 0 14px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Same Sites</h1>
+<p class="lead">A smoothed STEM image can pass the detection test and still lose atomic spacings. Part of that loss comes from where a fixed peak cutoff lands after filtering.</p>
+<p class="by">Rohitdutt Pujari · FAU Erlangen · Microscopy Hackathon 3, <a href="https://github.com/DL4EM/michack3-trustworthy-atoms">challenge 1.18</a></p>
+
+<div class="links">
+<a class="main" href="Summary.pdf">Report (PDF)</a>
+<a href="https://github.com/rdpujari/same-sites/blob/main/Results.ipynb">Results notebook</a>
+<a href="https://github.com/rdpujari/same-sites">Code and data</a>
+<a href="https://github.com/rdpujari/same-sites/blob/main/docs/Findings.md">Findings in full</a>
+</div>
+
+<figure>
+<img src="hero.png" width="4560" height="1650" alt="Three panels. A: frame 4 raw and after the starter's smoothing, with the seven lost spacings in orange and the six that return when filtering first circled. B: measurable reference spacings against the peak cutoff for raw and smoothed images over ten frames. C: recovered against imposed displacement in simulated SrTiO3 at 3.1 nm.">
+<figcaption>A: one experimental frame before and after smoothing, with the spacings that are lost. B: measurable spacings against the peak cutoff over ten frames. C: recovered against imposed displacement in simulated SrTiO₃.</figcaption>
+</figure>
+
+<h2>What was found</h2>
+<div class="grid">
+<div class="card"><div class="n">32 of 482</div><h3>Smoothing loses spacings the score hides</h3><p>On ten experimental frames that all pass the F1 test, 32 of the 482 spacings measurable on the raw images lose an endpoint. Agreement with the fitted references improves at the same time, from 0.374 to 0.222 px.</p></div>
+<div class="card"><div class="n">0.25 → 0.22</div><h3>Filtering first is the starter at another cutoff</h3><p>The equivalent cutoff comes from the image alone. It is about 0.22 on the ten frames and 0.28 to 0.30 on three other experimental data sets, so one nominal cutoff is a different operating point on each.</p></div>
+<div class="card"><div class="n">0.78</div><h3>A Ti-only shift is under-read</h3><p>In multislice simulation of SrTiO₃ with thermal motion, a 10 pm Ti displacement reads 0.78 of its size at 3.1 nm, because oxygen shares the projected column. Ti and O moved together read back within 1.3%.</p></div>
+<div class="card"><div class="n">98.4% · 97.0%</div><h3>Spurious spacings flagged without labels</h3><p>Against repeated scans of bulk SrTiO₃, an evidence score keeps 98.4% of real spacings and clears 97.0% of spurious ones at the starter's cutoff.</p></div>
+</div>
+
+<h2>The cutoff effect in one formula</h2>
+<p>The starter scales the raw image and then filters it, so its 0.25 cutoff stays on the unfiltered scale. Filtering first gives the same detections as the starter at this cutoff:</p>
+<pre><code>import numpy as np
+from scipy.ndimage import gaussian_filter
+
+lo, hi = np.percentile(img, [1, 99])
+lo2, hi2 = np.percentile(gaussian_filter(img, 1.0), [1, 99])
+t_eq = (lo2 + 0.25 * (hi2 - lo2) - lo) / (hi - lo)</code></pre>
+<p>The detections matched in 10 of 10 frames, 94 of 94 Wei images, 525 of 525 repeated-scan frames and 4,832 of 4,842 synthetic images. On the ten frames 19 of the 32 lost spacings return when the image is filtered first. On the Wei images none do, so filtering first is not a general remedy.</p>
+
+
+<h2>How Valency MCP shaped the work</h2>
+<p>Three studies trace to Valency MCP searches. The calls, returned identifiers and ranks are in the <a href="https://github.com/rdpujari/same-sites/blob/main/docs/Valency.md">search page</a> and the <a href="https://github.com/rdpujari/same-sites/blob/main/docs/valency-searches.json">search record</a>.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Search</th><th>What it returned</th><th>What it changed</th></tr></thead>
+<tbody>
+<tr><td>Papers citing Wei et al.</td><td><a href="https://arxiv.org/abs/2501.08465">Li et al.</a></td><td>A count-difference control. Matching coordinates kept 3,597 passing images and plain counting kept 3,599, so matching earned no credit for image selection.</td></tr>
+<tr><td>Repeated acquisitions and registration</td><td><a href="https://doi.org/10.18126/1H93-N56I">Zhang et al.</a></td><td>A separate 500-frame SrTiO₃ series, used to test whether an error radius transfers to a new acquisition.</td></tr>
+<tr><td>Statistical detection of atomic columns</td><td><a href="https://doi.org/10.1016/j.ultramic.2019.02.003">Fatermans, Van Aert and den Dekker</a></td><td>The evidence score in the repeated-scan study, a least-squares comparison of models with different numbers of columns.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Try it</h2>
+<p>The results notebook follows the challenge brief point by point and checks each headline number. The audit app loads the ten experimental frames or an uploaded image and shows the equivalent cutoff, the state of each spacing and the cutoff sweep.</p>
+<figure>
+<img src="app.jpg" width="800" height="500" alt="The cutoff audit app on frame 4 of 10: nominal cutoff 0.25, same cutoff on the filtered scale 0.223, 43 of 52 raw spacings with both ends found, and seven missing here but found at a lower cutoff, with the spacings drawn on the raw and smoothed images.">
+<figcaption>The audit app on one of the ten experimental frames.</figcaption>
+</figure>
+<pre><code>git clone https://github.com/rdpujari/same-sites
+cd same-sites
+pip install -r studies/app-118/requirements.txt
+streamlit run studies/app-118/app.py</code></pre>
+
+<h2>Limits</h2>
+<ul>
+<li>Experimental results are agreement with fitted references. Only the synthetic images and the simulations have known positions.</li>
+<li>Ten experimental frames carry the headline. The cutoff finding was checked on three more experimental data sets.</li>
+<li>The displacement result is simulation only, for one material, one zone axis and one set of optics.</li>
+<li>The contribution is a diagnosis and an audit tool. No method here beats the starter by a rule set in advance.</li>
+</ul>
+
+<footer>
+Code under the MIT licence. Figures adapt <a href="https://doi.org/10.5281/zenodo.10887716">ParticleLocSeg</a> images under CC BY 4.0. Data sources and licences are listed in <a href="https://github.com/rdpujari/same-sites/blob/main/NOTICE.md">NOTICE.md</a>.
+</footer>
+
+</main>
+</body>
+</html>

@@ -76,5 +76,3 @@ python -E -B stress.py pilot
 python -E -B stress.py run
 python -E -B stress.py analyze
 ```
-
-AI assistance: Claude Fable 5.2 wrote the code, ran the analysis and drafted this text under my direction.

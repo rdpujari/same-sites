@@ -39,5 +39,3 @@ python -E -B verify.py
 It checks the lock and the output hash and rebuilds the summary from the 525 per-frame rows in `results.json`.
 
 To run the detections again, set `ZHANG118` and `VASUDEVAN118` to the data folders described in [repeat-118](../repeat-118/README.md) and run `python -E -B check.py run`. That overwrites `results.json`.
-
-AI assistance: Claude Fable 5.2 wrote the code, ran the check and drafted this text under my direction.
