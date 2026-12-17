@@ -4,7 +4,7 @@
 
 Rohitdutt Pujari · FAU Erlangen · Microscopy Hackathon 3, [challenge 1.18](https://github.com/DL4EM/michack3-trustworthy-atoms)
 
-**Start here:** [project page](https://rdpujari.github.io/same-sites/) · [results notebook](Results.ipynb) ([open in Colab](https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb)) · [report (PDF)](docs/Summary.pdf) · [findings in full](docs/Findings.md)
+**Start here:** [project page](https://rdpujari.github.io/same-sites/) · [video, 2:16](docs/Same-Sites.mp4) ([captions](docs/Same-Sites.srt)) · [results notebook](Results.ipynb) ([open in Colab](https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb)) · [report (PDF)](docs/Summary.pdf) · [findings in full](docs/Findings.md)
 
 ![Three panels. A: frame 4 raw and after the starter's smoothing, with the seven lost spacings in orange and the six that return when filtering first circled. B: measurable reference spacings against the peak cutoff for raw and smoothed images over ten frames. C: recovered against imposed displacement in simulated SrTiO3 at 3.1 nm.](docs/hero.png)
 
@@ -111,7 +111,7 @@ Three studies here trace to Valency MCP searches. A citation search returned Li 
 | `verify.py`, `check.py`, `requirements.txt` | The offline checks and their pinned packages |
 | [`NOTICE.md`](NOTICE.md), [`RELEASE.md`](RELEASE.md) | Third-party licences, and what changed for this release |
 
-The baseline evaluation in `studies/benchmark/` began before the hackathon launch and is archived as written; the later studies followed the launch. It is summarised on [the benchmark page](docs/Benchmark.md), and its video and PDF carry earlier numbers than this page. Frames are numbered from 1 here. The archived benchmark counts from 0.
+The baseline evaluation in `studies/benchmark/` began before the hackathon launch and is archived as written; the later studies followed the launch. It is summarised on [the benchmark page](docs/Benchmark.md), and the video and PDF in that folder carry earlier numbers than this page; the current video is [`docs/Same-Sites.mp4`](docs/Same-Sites.mp4). Frames are numbered from 1 here. The archived benchmark counts from 0.
 
 ## Licence, data and contributions
 
