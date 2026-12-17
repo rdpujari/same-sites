@@ -1,6 +1,6 @@
 # Same Sites
 
-**A smoothed STEM image can pass the detection test and still lose atomic spacings. Part of that loss comes from where a fixed peak cutoff lands after filtering.**
+**A smoothed STEM image can pass the detection test and still lose atomic spacings. Part of that loss comes from where a fixed peak cutoff lands after filtering. On repeated scans of SrTiO₃, an ensemble of denoising networks with a vote between its members measured 97.3% of the lattice spacings against 90.6% for the starter's smoothing.**
 
 Rohitdutt Pujari · FAU Erlangen · Microscopy Hackathon 3, [challenge 1.18](https://github.com/DL4EM/michack3-trustworthy-atoms)
 
@@ -14,19 +14,36 @@ On ten experimental images every smoothed frame passed the F1 test. Smoothing al
 
 Part of the loss is a cutoff effect. The starter scales the raw image and then filters it, so its 0.25 cutoff stays on the unfiltered scale. Filtering first gives the starter's detections at another cutoff that can be computed from the image alone: about 0.22 on the ten frames and 0.28 to 0.30 on three other experimental data sets. On the ten frames 19 of the 32 lost spacings return when the image is filtered first. On the Wei images none do, so filtering first is not a general remedy.
 
-In multislice simulation of SrTiO₃ with thermal motion, a Ti-only shift of 10 pm reads 0.78 of its size at 3.1 nm, because oxygen shares the projected column. Ti and O moved together read back within 1.3%.
+## The method
+
+Five small networks are trained on synthetic images to return a clean column map. The starter's own finder runs on the mean of their maps, and a detection is kept only if every network shows a peak there. Agreement between the networks is the uncertainty estimate.
+
+![One test frame under raw detection, the starter's smoothing and the ensemble. Error of measured spacings for the three. Error against coverage for three reliability scores.](studies/ensemble-118/figure.png)
+
+The test was registered before any held-out frame was scored. On 85 single frames of SrTiO₃, scored against the mean of 20 other frames of the same field, the ensemble measured 97.3% of the lattice spacings against 90.6% for the starter's smoothing. Spacing error fell from 0.75 to 0.53 px and spurious detections from 947 to 391. A second registered rule was met as well: a reliability score built from the spread of a spacing across filter widths ranks spacings 6.9% better than the earlier evidence score, with nothing trained.
+
+Run afterwards on the ten experimental frames, the ensemble measured 508 of 514 reference spacings against 455, with 30 extra detections against 51. Those references are fitted, and the networks were trained on synthetic images from the same record, so this is agreement and not an independent test of accuracy. On the Wei images the ensemble measured fewer spacings than the starter, so it is not a general remedy either.
+
+```sh
+python studies/ensemble-118/detect.py image.npy columns.csv   # needs PyTorch, GPU optional
+```
 
 ## Results
 
 | Finding | Evidence | Study |
 |---|---|---|
 | Smoothing loses measurements that the detection score hides | 32 of 482 spacings lost on ten frames that all pass F1 | [evidence-118](studies/evidence-118/README.md), [benchmark](docs/Benchmark.md) |
+| A denoising ensemble with a member vote measures more spacings than the starter's smoothing, with lower error and fewer spurious detections | On 85 held-out repeated-scan frames: 97.3% against 90.6% of 46,550 lattice spacings (6.7 points, 95% interval 5.7 to 7.8), error 0.53 against 0.75 px, spurious 391 against 947, by a criterion set in advance. Without the vote one network has 1,075 spurious detections | [ensemble-118](studies/ensemble-118/README.md) |
+| A training-free score ranks the remaining spacings better | Filter-bank spread plus the evidence score: 6.9% lower error across rejection levels than the evidence score alone (registered bar 5%). The gain is in ordering real spacings by error. It does not flag false ones better | [ensemble-118](studies/ensemble-118/README.md) |
 | Filtering first is the starter at another cutoff, which the image alone gives | Identical detections in 10 of 10 frames, 94 of 94 Wei images, 525 of 525 repeated-scan frames and 4,832 of 4,842 synthetic images | [rule-118](studies/rule-118/README.md), [equivalence-118](studies/equivalence-118/README.md) |
+| Run at the smaller of 0.25 and that cutoff, the starter measures more spacings than as shipped | On 10,000 synthetic images not scored before: 87.5% against 86.2% of reference spacings (1.27 points, 95% interval 1.22 to 1.32), by a criterion set in advance. Extra detections rose from 3,415 to 6,416. The rule is filtering first in 9,961 of those images | [method-118](studies/method-118/README.md) |
 | A Ti-only displacement is under-read in simulation. A whole-column one reads true | 0.78 at 3.1 nm and 0.61 to 0.71 beyond. The whole column reads within 1.3% | [physics-118](studies/physics-118/README.md), [convergence-118](studies/convergence-118/README.md) |
 | Spurious spacings can be flagged without labels | On repeated scans, 98.4% of real spacings kept and 97.0% of spurious ones cleared at the starter's cutoff | [repeat-118](studies/repeat-118/README.md) |
 | The cutoff effect can be audited on any image | An app shows the equivalent cutoff, the state of each spacing and the cutoff sweep | [app-118](studies/app-118/README.md) |
 
 Some registered rules were missed. Among the studies above, median and Wiener filters did not beat Gaussian smoothing ([denoisers-118](studies/denoisers-118/README.md)). At a raised cutoff the label-free score cleared 64.0% of spurious spacings against a bar of 80%. The phonon convergence rule was missed narrowly. These and six more questions are in [Findings in full](docs/Findings.md) and the [study index](studies/README.md).
+
+In multislice simulation of SrTiO₃ with thermal motion, a Ti-only shift of 10 pm reads 0.78 of its size at 3.1 nm, because oxygen shares the projected column. Ti and O moved together read back within 1.3%. This comes before any enhancement and applies to every detector here.
 
 The equivalent cutoff needs only the image:
 
@@ -37,6 +54,7 @@ from scipy.ndimage import gaussian_filter
 lo, hi = np.percentile(img, [1, 99])
 lo2, hi2 = np.percentile(gaussian_filter(img, 1.0), [1, 99])
 t_eq = (lo2 + 0.25 * (hi2 - lo2) - lo) / (hi - lo)   # the starter cutoff that matches filtering first
+cutoff = min(0.25, t_eq)                             # the rule tested in studies/method-118
 ```
 
 ## Run it
@@ -48,7 +66,7 @@ pip install -r requirements.txt
 python verify.py
 ```
 
-`verify.py` runs ten offline checks in about eight minutes. They verify 494 archived file hashes and rebuild the tables behind the numbers above. They need no network, GPU or abTEM. Several compare tables byte for byte, so they can fail with other NumPy or SciPy versions than the pinned ones (Python 3.14).
+`verify.py` runs twelve offline checks in about eleven minutes. They verify 494 archived file hashes and rebuild the tables behind the numbers above. They need no network, GPU or abTEM. Several compare tables byte for byte, so they can fail with other NumPy or SciPy versions than the pinned ones (Python 3.14).
 
 The audit app has its own environment:
 
@@ -62,9 +80,10 @@ It loads the ten experimental frames or an uploaded image and shows the equivale
 ## Limits
 
 - Experimental results are agreement with fitted references. Only the synthetic images and the simulations have known positions.
-- Ten experimental frames carry the headline. The cutoff finding was checked on three more experimental data sets.
+- Ten experimental frames carry the first finding. The cutoff finding was checked on three more experimental data sets.
+- The ensemble was registered on two repeated-scan series of bulk SrTiO₃. Its results on the ten frames and on unseen synthetic scenes were run afterwards, without a rule. It is trained on synthetic particle images, and on the Wei images it measures 49.8% of reference spacings against 64.5% for the starter.
 - The displacement result is simulation only, for one material, one zone axis and one set of optics.
-- The contribution is a diagnosis and an audit tool. No method here beats the starter by a rule set in advance.
+- The contribution is a diagnosis, an audit tool, a cutoff rule and a detector. The rule beat the starter as shipped by 1.27 points on procedural images, with more extra detections. On the Wei images and both repeated-scan series it leaves the starter unchanged, so it is not a general remedy.
 - A protocol lock is my own record of the order of work. It cannot be checked independently.
 
 ## Literature search

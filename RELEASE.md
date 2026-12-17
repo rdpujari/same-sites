@@ -9,6 +9,8 @@ Rohitdutt Pujari · challenge 1.18. This note lists what changed after commit `c
 - `studies/equivalence-118/`: the cutoff equivalence on 525 frames of the two repeated-scan series, under a protocol hashed first.
 - `studies/ranking-118/`: the label-free score used to rank the spacings that stay measurable after smoothing, against the starter's confidence and the cutoff margin, under a protocol hashed first. The held-out blocks had been scored before for another outcome. `verify.py` runs its check.
 - `studies/ranking-frames-118/`: the same ranking on the ten experimental frames, under a protocol hashed first. The registered rule was met, and a post hoc check shows the result is a border effect, so nothing is claimed from it. `verify.py` runs its check.
+- `studies/method-118/`: a cutoff rule with no free parameter, the starter run at the smaller of 0.25 and the equivalent cutoff, tested once on 10,000 synthetic images that no earlier study had scored, under a protocol hashed first. It met its criterion against the starter as shipped. `verify.py` runs its check, the front page, the site, the notebook and the summary carry the result, and the folder adds about 80 MB of saved detections and reference coordinates.
+- `studies/ensemble-118/`: an ensemble of five denoising networks with a vote between its members, and a reliability score that adds filter-bank spread to the evidence score, both tested once on the held-out repeated-scan blocks under a protocol hashed first. Both registered rules were met. The folder holds the weights, every scored row, a script that runs the detector on any image, and results on other cohorts run afterwards. `verify.py` runs its check without PyTorch. The folder adds about 25 MB.
 - `LICENSE`, `NOTICE.md`, `CITATION.cff` entries, `docs/hero.py` with its figure, `export.py`.
 - `studies/app-118/requirements.txt` with pinned versions, `studies/app-118/test_app.py`, `studies/app-118/.streamlit/config.toml`.
 - `studies/trust-118/validity.py` with its output, and `studies/trust-118/RELEASE.md`.
@@ -34,7 +36,7 @@ First 16 hex digits of the SHA-256 before and after.
 | `studies/app-118/README.md` | `c9c4d057cf298e5d` | `98f4ca32ffa6bf9b` |
 | `studies/evidence-118/README.md` | `177b14499df171e9` | `90cc0c1a313fff67` |
 | `studies/smoothing-118/README.md` | `1ef3ab838a93eb52` | `f0575d6733626e00` |
-| `README.md` | `dfdf2c428af4e607` | `87e9c81788eca27a` |
+| `README.md` | `dfdf2c428af4e607` | `dbac0aa357bb08b9` |
 | `CITATION.cff` | `e79b994c9373cd61` | `ce7838fb4d7f7ebf` |
 | `docs/Valency.md` | `9fbf054d282a3208` | `095e70ebe27a1c90` |
 | `check.py` | `f4fe023b01b963f8` | `ac798b0a6edd0808` |

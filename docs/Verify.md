@@ -16,10 +16,12 @@ python -E -B studies/repeat-118/stress/verify.py
 python -E -B studies/ranking-118/verify.py
 python -E -B studies/ranking-frames-118/verify.py
 python -E -B studies/equivalence-118/verify.py
+python -E -B studies/method-118/verify.py
+python -E -B studies/ensemble-118/verify.py
 python -E -B studies/app-118/app.py --selftest
 ```
 
-`check.py` verifies 494 file hashes and the archived counts, 32 losses over ten frames and seven on frame 4. The others reproduce the cutoff equivalence, the evidence tables, the convergence and defocus results, the repeated-scan tables and the ranking results from saved files. `studies/physics-118/verify.py` recomputes the thermal study from its saved planes and takes about two minutes more. None of them needs abTEM or a GPU. The verifiers rebuild their result files in place and compare them with the stored ones, so run them in a copy if the folder must stay untouched. `studies/rule-118/control.py` recomputes and prints the equivalence counts. It does not fail when an image falls outside the equivalence.
+`check.py` verifies 494 file hashes and the archived counts, 32 losses over ten frames and seven on frame 4. The others reproduce the cutoff equivalence, the evidence tables, the convergence and defocus results, the repeated-scan tables, the ranking results, the cutoff-rule test and the ensemble test from saved files. The ensemble check does not need PyTorch. `studies/physics-118/verify.py` recomputes the thermal study from its saved planes and takes about two minutes more. None of them needs abTEM or a GPU. The verifiers rebuild their result files in place and compare them with the stored ones, so run them in a copy if the folder must stay untouched. `studies/rule-118/control.py` recomputes and prints the equivalence counts. It does not fail when an image falls outside the equivalence.
 
 To run the app:
 
