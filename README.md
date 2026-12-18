@@ -4,7 +4,7 @@
 
 Rohitdutt Pujari · FAU Erlangen · Microscopy Hackathon 3, [challenge 1.18](https://github.com/DL4EM/michack3-trustworthy-atoms)
 
-**Start here:** [project page](https://rdpujari.github.io/same-sites/) · [video, 2:22](docs/Same-Sites.mp4) ([captions](docs/Same-Sites.srt)) · [results notebook](Results.ipynb) ([open in Colab](https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb)) · [report (PDF)](docs/Summary.pdf) · [findings in full](docs/Findings.md)
+**Start here:** [project page](https://rdpujari.github.io/same-sites/) · [video, 2:22](https://www.youtube.com/watch?v=hXs27FC51DI) ([file](docs/Same-Sites.mp4), [captions](docs/Same-Sites.srt)) · [results notebook](Results.ipynb) ([open in Colab](https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb)) · [report (PDF)](docs/Summary.pdf) · [findings in full](docs/Findings.md)
 
 ![Three panels. A: frame 4 raw and after the starter's smoothing, with the seven lost spacings in orange and the six that return when filtering first circled. B: measurable reference spacings against the peak cutoff for raw and smoothed images over ten frames. C: recovered against imposed displacement in simulated SrTiO3 at 3.1 nm.](docs/hero.png)
 

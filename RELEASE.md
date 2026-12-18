@@ -67,7 +67,7 @@ First 16 hex digits of the SHA-256 before and after.
 - The front page now lists findings first and the missed rules after them, and adds the cutoff formula and the literature-search paragraph. Authoring notes and dated headings were removed from the front page, `docs/` and ten study READMEs. No result changed.
 - `docs/index.html` is new: a one-page summary served at `rdpujari.github.io/same-sites`, with the text and numbers of the front page. `docs/.nojekyll` makes the site serve the folder as it is.
 - `studies/physics-118/thermal/logs/null-118001-4.err`: the user folder in 13 local paths of a traceback replaced by `<user>`. The file is in no lock.
-- `docs/Same-Sites.mp4` is new: a narrated video of 2:22 with the numbers of the summary and a recorded session of the audit app, with captions in `docs/Same-Sites.srt` and `docs/Same-Sites.vtt`. It is linked from the top of `README.md` and from the project page. The narration is a synthetic voice, credited on the end card.
+- `docs/Same-Sites.mp4` is new: a narrated video of 2:22 with the numbers of the summary and a recorded session of the audit app, with captions in `docs/Same-Sites.srt` and `docs/Same-Sites.vtt`. It is linked from the top of `README.md` and from the project page. The narration is a synthetic voice, credited on the end card. The same video is on YouTube as an unlisted upload, and the front page and the project page link to it there; the file stays in `docs/`.
 
 ## The public copy
 
