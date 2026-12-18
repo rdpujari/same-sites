@@ -29,4 +29,8 @@ for v in(3.1,9.4,25.0):at.select_slider(key='plane').set_value(v).run();ok('plan
 at.button_group(key='show').set_value(['lost']).run() if hasattr(at,'button_group') else None;ok('pills lost only')
 if hasattr(at,'button_group'):at.button_group(key='show').set_value([]).run();ok('pills none');assert any('No spacing' in i.value for i in at.info)
 at.button_group(key='source').set_value('Upload').run();ok('upload with no file');print('infos',[i.value[:50] for i in at.info])
+at.button_group(key='source').set_value('Saved frame').run();ok('back to saved frame')
+if any(getattr(b,'key',None)=='weights' for b in getattr(at,'button_group',[])):
+    at.button_group(key='weights').set_value('Retrained').run();ok('ensemble, retrained weights');assert at.session_state['weights']=='Retrained' and sum(' of ' in m.value for m in at.metric)>=3,[m.value for m in at.metric]
+else:assert any('PyTorch' in i.value for i in at.info);print('ensemble tab: PyTorch not installed, hint shown')
 print('PASSED',n,'steps; errors',len(at.error))

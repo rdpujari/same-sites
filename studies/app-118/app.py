@@ -1,6 +1,6 @@
 """Same Sites · where does the cutoff land after smoothing?  A retrospective audit tool.
 Run:   streamlit run app.py          Check without Streamlit:   python -E -B app.py --selftest
-Offline and CPU only. Uses the starter finder unchanged. See ../rule-118/README.md for the evidence and its limits."""
+Offline. Uses the starter finder unchanged. The optional ensemble tab needs PyTorch and runs on the CPU or a GPU. See ../rule-118/README.md for the evidence and its limits."""
 import sys,io,json,csv,os
 from pathlib import Path
 import numpy as np
@@ -14,8 +14,9 @@ import matching
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 from matplotlib import font_manager as fm
-GRID=(0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40);BLUE,ORANGE,AQUA,INK,SUB='#257de0','#f47230','#00b894','#191919','#666666'
+GRID=(0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40);BLUE,ORANGE,AQUA,INK,SUB='#5aa9ff','#ff8552','#3fe0b5','#f3f5f1','#b0c7d1';BG,PANEL,EDGE='#09151f','#0e1f2b','#34505e'      # the dark instrument palette of .streamlit/config.toml
 STATE={'kept':'Kept at this cutoff','cutoff':'Depends on the cutoff','lost':'Lost at every cutoff tried'};SCOL={'kept':'#b8b8b8','cutoff':BLUE,'lost':ORANGE}
 def font():
     for d in(Path(os.environ.get('LOCALAPPDATA',''))/'Microsoft'/'Windows'/'Fonts',Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts'):
@@ -24,7 +25,7 @@ def font():
             for f in fs:fm.fontManager.addfont(str(f))
             return 'FAUSans Office'
     return 'DejaVu Sans'
-plt.rcParams.update({'font.family':font(),'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#b0b0b0','axes.labelcolor':SUB,'xtick.color':SUB,'ytick.color':SUB,'axes.grid':True,'grid.color':'#e6e6e6','font.size':10})
+plt.rcParams.update({'font.family':font(),'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':EDGE,'figure.facecolor':BG,'savefig.facecolor':BG,'axes.facecolor':PANEL,'text.color':INK,'legend.facecolor':PANEL,'legend.edgecolor':EDGE,'legend.labelcolor':INK,'axes.labelcolor':SUB,'xtick.color':SUB,'ytick.color':SUB,'axes.grid':True,'grid.color':'#1c3442','font.size':10})
 # ---------- analysis, no Streamlit below this line until main() ----------
 def equivalent_cutoff(x,sigma,cut):
     """the starter cutoff that gives the same detections as filtering first and then using `cut`. Needs no labels."""
@@ -65,6 +66,28 @@ def against_reference(sw,xy):
             err=[abs(np.hypot(*(p[a[u]]-p[a[v]]))-np.hypot(*(xy[u]-xy[v]))) for u,v in E if a[u]>=0 and a[v]>=0]
             rows.append(dict(arm=arm,cutoff=t,measurable=len(err),reference_spacings=len(E),share=len(err)/max(1,len(E)),extra=len(p)-len(ix),missing=len(xy)-len(ix),agreement_px=float(np.mean(err)) if err else float('nan')))
     return rows
+def has_torch():
+    try:
+        import torch;_=(torch.nn.Conv2d,torch.cuda.is_available(),torch.zeros(1))
+    except Exception:return False
+    return True
+def ensemble(x,wide=False):
+    """the voting ensemble of ../ensemble-118 on one image: (x, y), mean peak height and the weakest member's height. Needs PyTorch."""
+    p=str(ROOT/'ensemble-118')
+    if p not in sys.path:sys.path.insert(0,p)
+    import detect as DET
+    xy,hm,low=DET.detect(x,weights=ROOT/'wide-118'/'weights-wide.pt' if wide else None);return np.asarray(xy,float).reshape(-1,2),np.asarray(hm,float),np.asarray(low,float)
+def measurable(p,xy):
+    """reference spacings with both ends matched within 2 px, counted as in against_reference: (measurable, reference spacings, extra detections)"""
+    E=edges(xy);p=np.asarray(p,float).reshape(-1,2)
+    if not len(p):return 0,len(E),0
+    ix,_=matching.match(p,xy,2.);a=np.full(len(xy),-1);a[ix[:,1]]=ix[:,0];return sum(a[u]>=0 and a[v]>=0 for u,v in E),len(E),len(p)-len(ix)
+def fig_ensemble(x,sigma,cut,starter,ens):
+    g=gaussian_filter(x,sigma);fig,ax=plt.subplots(1,2,figsize=(8.8,4.6))
+    for a,im,p,ttl,c in((ax[0],g,starter,"Starter's smoothing, cutoff %.2f · %d sites"%(cut,len(starter)),'#f5c400'),(ax[1],x,ens,'Ensemble with member vote · %d sites'%len(ens),AQUA)):
+        a.imshow(im,cmap='gray',vmin=np.percentile(im,1),vmax=np.percentile(im,99.7));a.set_title(ttl,loc='left',fontsize=10.5,fontweight='bold',color=INK);a.set_xticks([]);a.set_yticks([]);a.grid(False)
+        if len(p):a.scatter(p[:,0],p[:,1],s=16,facecolors='none',edgecolors=c,linewidths=1.2)
+    fig.tight_layout();return fig
 def summary(sw,cut):
     """label-free numbers for one image: spacings by state, and the highest cutoff that keeps every cutoff-dependent spacing"""
     raw,sp=spacings(sw,cut);n={k:sum(r['state']==k for r in sp) for k in STATE};dep=[r['highest_cutoff'] for r in sp if r['state']=='cutoff']
@@ -91,15 +114,14 @@ def fig_three(x,sigma,cut,sw,raw,sp):
     """raw, the starter's defaults, and the chosen settings, on one scale"""
     lo,hi=np.percentile(x,[1,99]);sc=(x-lo)/max(hi-lo,1e-12);sm=gaussian_filter(sc,sigma);fig,ax=plt.subplots(1,3,figsize=(15,5.5));Y='#f0c800'
     ax[0].imshow(sc,cmap='gray',vmin=0,vmax=1);ax[0].scatter(raw[:,0],raw[:,1],s=12,facecolors='none',edgecolors=Y,lw=.9);ax[0].set_title('Raw · %d sites'%len(raw),loc='left',fontsize=12,fontweight='bold',color=INK)
-    for a,c,ttl in((ax[1],0.25,'Smoothed, cutoff 0.25 (starter default)'),(ax[2],cut,'Smoothed, cutoff %.2f (chosen)'%cut)):
+    for a,c,ttl in((ax[1],0.25,'Smoothed at 0.25 (starter default)'),(ax[2],cut,'Smoothed at %.2f (chosen)'%cut)):
         e=sw['smoothed'][c];lk=T.links(raw,e);a.imshow(sm,cmap='gray',vmin=0,vmax=1)
         for r in sp:
             ok=lk[r['i']]>=0 and lk[r['j']]>=0;col='#d0d0d0' if ok else (ORANGE if r['highest_cutoff'] is None else BLUE);a.plot(raw[[r['i'],r['j']],0],raw[[r['i'],r['j']],1],color=col,lw=1.0 if ok else 2.6,solid_capstyle='round')
         a.scatter(e[:,0],e[:,1],s=12,facecolors='none',edgecolors=Y,lw=.9);a.set_title('%s · %d sites'%(ttl,len(e)),loc='left',fontsize=12,fontweight='bold',color=INK)
-    for k,col in(('both ends found','#d0d0d0'),('missing here, found at a lower cutoff',BLUE),('missing at every cutoff tried',ORANGE)):ax[1].plot([],[],color=col,lw=2.6,label=k)
-    ax[1].legend(loc='upper center',bbox_to_anchor=(.5,-.02),ncol=3,frameon=False,fontsize=10)
+    for k,col in(('both ends found','#d0d0d0'),('depends on the cutoff: found at a lower one',BLUE),('lost at every cutoff tried',ORANGE)):ax[1].plot([],[],color=col,lw=2.6,label=k)
     for a in ax:a.set_xticks([]);a.set_yticks([]);a.grid(False)
-    fig.tight_layout();return fig
+    fig.legend(*ax[1].get_legend_handles_labels(),loc='lower center',ncol=3,frameon=False,fontsize=11);fig.tight_layout(rect=(0,.07,1,.98));return fig
 def fig_pooled(P):
     fig,ax=plt.subplots(1,3,figsize=(11,3.4))
     for arm,c,m in(('raw',BLUE,'o'),('smoothed',ORANGE,'s')):
@@ -120,10 +142,12 @@ def saved_frames():
     idx=json.loads((INP/'index.json').read_text())
     return [(idx[i]['image_id'],im['values'][im['cut'][i]:im['cut'][i+1]].reshape(s).astype(float),ref['values'][ref['cut'][i]:ref['cut'][i+1]].astype(float)) for i,s in enumerate(im['shape'])]
 def read_upload(name,data):
-    if name.lower().endswith('.npy'):a=np.load(io.BytesIO(data),allow_pickle=False)
-    else:
-        from PIL import Image
-        a=np.asarray(Image.open(io.BytesIO(data)).convert('F'))
+    try:
+        if name.lower().endswith('.npy'):a=np.load(io.BytesIO(data),allow_pickle=False)
+        else:
+            from PIL import Image
+            a=np.asarray(Image.open(io.BytesIO(data)).convert('F'))
+    except Exception:raise ValueError('This file could not be read as an image. Save one frame as PNG, TIFF or a 2D NumPy array (.npy).') from None
     a=np.asarray(a,float)
     if a.ndim==3:
         if a.shape[-1] not in(3,4):raise ValueError('Expected one 2D image. This file holds a stack of shape %s; save a single frame'%(a.shape,))
@@ -145,7 +169,7 @@ def fig_image(x,sigma,cut,sw,raw,sp):
     fig.tight_layout();return fig
 def fig_curve(rows,cut,teq):
     fig,ax=plt.subplots(1,2,figsize=(11,3.6));t=[r['cutoff'] for r in rows]
-    ax[0].plot(t,[r['raw_sites'] for r in rows],color=BLUE,lw=2,marker='o',label='raw');ax[0].plot(t,[r['smoothed_sites'] for r in rows],color=ORANGE,lw=2,marker='s',label='smoothed');ax[0].set_ylabel('sites found');ax[0].legend(frameon=False)
+    ax[0].plot(t,[r['raw_sites'] for r in rows],color=BLUE,lw=2,marker='o',label='raw');ax[0].plot(t,[r['smoothed_sites'] for r in rows],color=ORANGE,lw=2,marker='s',label='smoothed');ax[0].set_ylabel('sites found');ax[0].yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True));ax[0].legend(frameon=False)
     ax[1].plot(t,[100*r['raw_spacings_found'] for r in rows],color=ORANGE,lw=2,marker='s');ax[1].set_ylabel('% of raw spacings with both ends found')
     for a in ax:
         a.axvline(cut,color=INK,lw=1,ls='--');a.set_xlabel('cutoff applied after smoothing')
@@ -163,12 +187,13 @@ def fig_reference(rows,cut):
 def main():
     import streamlit as st
     st.set_page_config(page_title='Same Sites · cutoff audit',page_icon=':material/blur_on:',layout='wide')
-    frames=st.cache_data(saved_frames)();cached_sweep=st.cache_data(sweep,max_entries=24);cached_ref=st.cache_data(against_reference,max_entries=24)
+    frames=st.cache_data(saved_frames)();cached_sweep=st.cache_data(sweep,max_entries=24);cached_ref=st.cache_data(against_reference,max_entries=24);cached_ens=st.cache_data(ensemble,max_entries=24);torch_ok=st.cache_resource(has_torch)()
     def reset():st.session_state.update(sigma=1.0,cut=0.25)
+    N=st.column_config.NumberColumn;COLS=dict(first_site=N('First site'),second_site=N('Second site'),state=st.column_config.TextColumn('State'),highest_cutoff_with_both_ends=N('Highest cutoff with both ends',format='%.2f',help='The highest cutoff tried at which both ends are still found after smoothing.'),raw_px=N('Raw (px)',format='%.2f'),smoothed_px=N('Smoothed (px)',format='%.2f'),raw_pm=N('Raw (pm)',format='%.1f'),smoothed_pm=N('Smoothed (pm)',format='%.1f'))
     with st.sidebar:
         st.header('Image');src=st.segmented_control('Source',('Saved frame','Upload'),default='Saved frame',required=True,key='source');xy=None
         if src=='Upload':
-            up=st.file_uploader('One 2D image',type=['png','tif','tiff','npy'],help='PNG, TIFF or NumPy .npy. Colour images are averaged to grey.')
+            up=st.file_uploader('One 2D image',type=['png','tif','tiff','npy'],help='PNG, TIFF or NumPy .npy. Colour images are averaged to grey. Large images take longer: about 10 s at 1024 × 1024 px and 40 s at 2048 × 2048 px.')
             if not up:st.info('Upload an image to begin, or switch back to a saved frame.');st.stop()
             try:x=read_upload(up.name,up.getvalue());name=up.name
             except Exception as err:st.error(str(err),title='Could not read this file');st.stop()
@@ -182,12 +207,13 @@ def main():
     st.caption('A retrospective audit tool for atomic-column spacings · %s · %d × %d px. It shows how sensitive a measurement is to the peak cutoff. It does not choose a cutoff, it does not certify a spacing and it does not test whether the image shows atomic columns.'%(name,x.shape[1],x.shape[0]))
     with st.spinner('Finding columns at %d cutoffs'%len(GRID)):sw=cached_sweep(x,sigma)
     teq=equivalent_cutoff(x,sigma,cut);S0=summary(sw,cut);raw,sp,n=S0['raw'],S0['spacings'],S0['n'];base=summary(sw,0.25)
-    tabs=st.tabs([':material/visibility: This image',':material/tune: Cutoff sweep',':material/table_rows: Spacings',':material/science: Displacement bias',':material/fact_check: Evidence and limits'])
+    if not S0['total']:st.warning('No column spacings were found in this image at cutoff %.2f. Try a lower cutoff, or check that the image shows bright atomic columns on a dark background.'%cut,icon=':material/search_off:')
+    tabs=st.tabs([':material/visibility: This image',':material/tune: Cutoff sweep',':material/table_rows: Spacings',':material/science: Displacement bias',':material/fact_check: Evidence and limits',':material/hub: Ensemble detector'])
     with tabs[0]:
         a,b,c,d=st.columns(4);a.metric('Nominal cutoff','%.2f'%cut,border=True)
-        b.metric('Filtered-scale cutoff','%.3f'%teq,delta='%+.3f'%(teq-cut),delta_color='off',border=True,help='Filtering first and then applying the nominal cutoff gives the same detections as the starter run at this cutoff. Computed from the image alone.')
-        c.metric('Raw spacings kept','%d of %d'%(n['kept'],S0['total']),delta='%+d against cutoff 0.25'%(n['kept']-base['n']['kept']) if cut!=0.25 else None,border=True)
-        d.metric('Lost to the cutoff',n['cutoff'],border=True,help='Both ends reappear at a lower cutoff. A prompt to look, not a recovered measurement.')
+        b.metric('On filtered scale','%.3f'%teq,delta='%+.3f'%(teq-cut),delta_color='off',border=True,help='Filtering first and then applying the nominal cutoff gives the same detections as the starter run at this cutoff. Computed from the image alone.')
+        c.metric('Raw spacings kept','%d of %d'%(n['kept'],S0['total']),delta='%+d vs 0.25'%(n['kept']-base['n']['kept']) if cut!=0.25 else None,border=True)
+        d.metric('Cutoff-dependent',n['cutoff'],border=True,help='Both ends reappear at a lower cutoff. A prompt to look, not a recovered measurement.')
         f=fig_three(x,sigma,cut,sw,raw,sp);st.pyplot(f,alt='The image raw, smoothed at the starter cutoff and smoothed at the chosen cutoff, with spacings coloured by whether both ends are found')
         if 0<=teq<=1 and abs(teq-cut)>=0.005:msg='Smoothing changes the peak heights while the cutoff stays on the unfiltered scale. On this image a cutoff of **%.2f** applied after filtering first corresponds to **%.3f** in the starter, so the starter as shipped is the **%s** of the two.'%(cut,teq,'stricter' if teq<cut else 'more lenient')
         else:msg='On this image the two orders of operation land on nearly the same cutoff (%.3f).'%teq
@@ -209,7 +235,7 @@ def main():
     with tabs[2]:
         pick=st.pills('Show',list(STATE),selection_mode='multi',default=list(STATE),key='show',format_func=lambda k:'%s (%d)'%(STATE[k],n[k]))
         rows=with_units([r for r in sp if r['state'] in pick],pix)
-        if rows:st.dataframe(rows,hide_index=True,height=420)
+        if rows:st.dataframe(rows,hide_index=True,height=420,column_config=COLS)
         else:st.info('No spacing in the selected classes.')
         st.caption('Spacings are raw nearest-neighbour pairs at cutoff %.2f. An end counts as found when a smoothed site is its mutual nearest neighbour within 1 px. That shows a peak is still there. It does not show the peak has not moved.'%cut)
         st.download_button('Download all %d spacings (CSV)'%len(sp),to_csv(with_units(sp,pix)),file_name='spacings-%s.csv'%Path(name).stem,mime='text/csv',icon=':material/download:')
@@ -246,8 +272,27 @@ def main():
 - Its displacement bound comes from simulation of one material and one set of optics, and it depends on focus. Away from zero defocus it answers at 3.1 nm only, and with focus unknown it gives none.
 - It does not test whether an image shows atomic columns. The finder returns peaks and spacings for pure noise too, so load only frames you already believe are lattice images.
 - On experimental images it reports agreement with fitted references, not absolute accuracy.
-- It uses the starter finder only, unchanged.""")
+- Outside the ensemble tab it uses the starter finder only, unchanged.""")
         st.caption('Evidence: rule-118, evidence-118 and physics-118 in the Same Sites repository. Experimental frames adapt ParticleLocSeg images, CC BY 4.0.')
+    with tabs[5]:
+        st.subheader('A voting ensemble of denoising networks')
+        st.caption('Five small networks denoise the image, the starter finder runs on the mean of their outputs, and a column is kept only if every network shows a peak there. The finder settings in the sidebar apply to the starter panel only.')
+        if not np.ptp(x)>0:st.warning('This image is constant, so there is nothing for the networks to detect.',icon=':material/search_off:')
+        elif not torch_ok:st.info('This tab needs PyTorch, which is not installed in this environment. Install it with `pip install torch` and restart the app. The other tabs do not need it.',title='PyTorch not found',icon=':material/extension_off:')
+        else:
+            which=st.segmented_control('Weights',('First ensemble','Retrained'),default='First ensemble',required=True,key='weights',help='First ensemble: trained on synthetic images with columns 8 to 14 px apart. Retrained: the same scenes resampled over a wider range of column spacings.')
+            try:
+                with st.spinner('Running five networks'):exy,ehm,elow=cached_ens(x,which=='Retrained')
+            except Exception as err:st.error(str(err),title='The ensemble could not run on this image')
+            else:
+                start=sw['smoothed'][cut];a,b,c,d=st.columns(4);a.metric('Starter sites',len(start),border=True,help='Gaussian width and cutoff from the sidebar.');b.metric('Ensemble sites',len(exy),delta='%+d vs starter'%(len(exy)-len(start)),delta_color='off',border=True)
+                if xy is not None:
+                    ms,ne,xs=measurable(start,xy);me,_,xe=measurable(exy,xy);c.metric('Starter spacings','%d of %d'%(ms,ne),border=True,help='Reference spacings with both ends matched to a fitted reference position within 2 px. %d extra detections.'%xs);d.metric('Ensemble spacings','%d of %d'%(me,ne),delta='%+d vs starter'%(me-ms),border=True,help='Reference spacings with both ends matched. Agreement with fitted references, not absolute accuracy. %d extra detections.'%xe)
+                f=fig_ensemble(x,sigma,cut,start,exy);st.pyplot(f,alt='The image after the starter smoothing with its detections, and the raw image with the detections of the ensemble');plt.close(f)
+                bb=io.StringIO();w=csv.writer(bb);_=w.writerow(['x_px','y_px','mean_height','weakest_member_height']+(['x_pm','y_pm'] if pix else []));
+                for p,h,l in zip(exy,ehm,elow):_=w.writerow(['%.4f'%v for v in (p[0],p[1],h,l)]+(['%.2f'%(p[0]*pix),'%.2f'%(p[1]*pix)] if pix else []))
+                st.download_button('Download the %d ensemble columns (CSV)'%len(exy),bb.getvalue(),file_name='ensemble-%s.csv'%Path(name).stem,mime='text/csv',icon=':material/download:')
+                st.caption('Limits. On 85 held-out repeated-scan frames both sets of weights measured more lattice spacings than the starter. On a third data set with wider column spacings the first ensemble measured fewer than the starter, and on closely spaced synthetic columns the retrained one did. Neither is best everywhere and no rule for choosing between them has been tested. The networks were trained on synthetic images, so check the detections against your image. Evidence: ensemble-118 and wide-118 in the Same Sites repository.')
 def selftest():
     F=saved_frames();tot=dict(raw=0,sm=0,m25=0,m20=0,E=0);teq=[]
     for name,x,xy in F:
@@ -278,6 +323,11 @@ def selftest():
     S0=summary(sw,0.25);assert S0['total']==len(sp) and sum(S0['n'].values())==len(sp) and (S0['needed'] is None or S0['needed']<0.25);u=with_units(sp,15.0);assert 'raw_pm' in u[0] and 'raw_pm' not in with_units(sp,None)[0]
     f=fig_three(x,1.0,0.25,sw,raw,sp);assert png(f)[:4]==b'\x89PNG';plt.close(f);P=load_json(ROOT/'rule-118'/'posthoc.json');plt.close(fig_pooled(P['experimental']['sweep']));Sim=load_json(ROOT/'evidence-118'/'simulation.json');[plt.close(fig_sim(Sim,k)) for k in range(len(Sim['nm']))]
     z=np.zeros((64,64));sz=sweep(z,1.0);assert summary(sz,0.25)['total']==0 and len(curve(sz,0.25))==len(GRID);read_upload('a.npy',(lambda b:(np.save(b,x),b.getvalue())[1])(io.BytesIO()))
-    print('selftest passed: 733 raw and 702 smoothed sites, 455 of 514 measurable at 0.25 and 489 at 0.20, median equivalent cutoff %.3f, frame 4 states %s'%(np.median(teq),{k:sum(r['state']==k for r in sp) for k in STATE}))
+    assert sum(measurable(find(x,1.,0.25),xy)[0] for _,x,xy in F)==455
+    ens=''
+    if has_torch():
+        tot=[sum(measurable(ensemble(x,w)[0],xy)[0] for _,x,xy in F) for w in(False,True)];assert tot==[508,506],tot;ens=', ensemble %d and %d of 514'%tuple(tot)
+    print('selftest passed: 733 raw and 702 smoothed sites, 455 of 514 measurable at 0.25 and 489 at 0.20, median equivalent cutoff %.3f, frame 4 states %s'%(np.median(teq),{k:sum(r['state']==k for r in sp) for k in STATE})+ens)
 if __name__=='__main__':
-    selftest() if '--selftest' in sys.argv else main()
+    if '--selftest' in sys.argv:selftest()
+    else:main()

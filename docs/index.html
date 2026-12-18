@@ -47,7 +47,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 
 <div class="links">
 <a class="main" href="Summary.pdf">Report (PDF)</a>
-<a href="Same-Sites.mp4">Video (2:16)</a>
+<a href="Same-Sites.mp4">Video (2:22)</a>
 <a href="https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb">Open in Colab</a>
 <a href="https://github.com/rdpujari/same-sites/blob/main/Results.ipynb">Results notebook</a>
 <a href="https://github.com/rdpujari/same-sites">Code and data</a>
@@ -106,7 +106,7 @@ cutoff = min(0.25, t_eq)</code></pre>
 <h2>Try it</h2>
 <p>The results notebook checks each headline number in seconds, locally or in <a href="https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb">Google Colab</a>. To verify all 494 archived file hashes offline with only the Python standard library (about 15 seconds), run <code>python -I -B check.py</code>. The audit app loads the ten experimental frames or an uploaded image and shows the equivalent cutoff, the state of each spacing and the cutoff sweep.</p>
 <figure>
-<img src="app.jpg" width="1280" height="742" alt="The cutoff audit app on frame 4 of 10 at cutoff 0.20: filtered-scale cutoff 0.178, 50 of 52 raw spacings kept (+7 against cutoff 0.25), 0 lost to the cutoff, comparing the raw image (74 sites), the starter default at 0.25 (68 sites, seven blue cutoff-sensitive spacings) and the chosen cutoff at 0.20 (73 sites).">
+<img src="app.jpg" width="1280" height="742" alt="The cutoff audit app on frame 4 of 10 at cutoff 0.20: 0.178 on the filtered scale, 50 of 52 raw spacings kept (+7 against cutoff 0.25), none cutoff-dependent, comparing the raw image (74 sites), the starter default at 0.25 (68 sites, seven blue cutoff-sensitive spacings) and the chosen cutoff at 0.20 (73 sites).">
 <figcaption>The audit app on frame 4 of 10 with the peak cutoff lowered from 0.25 to 0.20, recovering all seven cutoff-sensitive spacings.</figcaption>
 </figure>
 <pre><code>git clone https://github.com/rdpujari/same-sites

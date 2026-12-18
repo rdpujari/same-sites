@@ -4,7 +4,7 @@
 
 Rohitdutt Pujari · FAU Erlangen · Microscopy Hackathon 3, [challenge 1.18](https://github.com/DL4EM/michack3-trustworthy-atoms)
 
-**Start here:** [project page](https://rdpujari.github.io/same-sites/) · [video, 2:16](docs/Same-Sites.mp4) ([captions](docs/Same-Sites.srt)) · [results notebook](Results.ipynb) ([open in Colab](https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb)) · [report (PDF)](docs/Summary.pdf) · [findings in full](docs/Findings.md)
+**Start here:** [project page](https://rdpujari.github.io/same-sites/) · [video, 2:22](docs/Same-Sites.mp4) ([captions](docs/Same-Sites.srt)) · [results notebook](Results.ipynb) ([open in Colab](https://colab.research.google.com/github/rdpujari/same-sites/blob/main/Results.ipynb)) · [report (PDF)](docs/Summary.pdf) · [findings in full](docs/Findings.md)
 
 ![Three panels. A: frame 4 raw and after the starter's smoothing, with the seven lost spacings in orange and the six that return when filtering first circled. B: measurable reference spacings against the peak cutoff for raw and smoothed images over ten frames. C: recovered against imposed displacement in simulated SrTiO3 at 3.1 nm.](docs/hero.png)
 
@@ -77,9 +77,9 @@ python verify.py --quick
 python verify.py
 ```
 
-The audit app loads the ten experimental frames or an uploaded image and shows the equivalent cutoff, the state of each spacing and the cutoff sweep.
+The audit app loads the ten experimental frames or an uploaded image and shows the equivalent cutoff, the state of each spacing and the cutoff sweep. With PyTorch installed, a further tab runs the ensemble detector on the same image.
 
-![The cutoff audit app on frame 4 of 10 at cutoff 0.20: filtered-scale cutoff 0.178, 50 of 52 raw spacings kept (+7 against cutoff 0.25), 0 lost to the cutoff, comparing the raw image (74 sites), the starter default at 0.25 (68 sites, seven blue cutoff-sensitive spacings) and the chosen cutoff at 0.20 (73 sites).](docs/app.jpg)
+![The cutoff audit app on frame 4 of 10 at cutoff 0.20: 0.178 on the filtered scale, 50 of 52 raw spacings kept (+7 against cutoff 0.25), none cutoff-dependent, comparing the raw image (74 sites), the starter default at 0.25 (68 sites, seven blue cutoff-sensitive spacings) and the chosen cutoff at 0.20 (73 sites).](docs/app.jpg)
 
 ```sh
 pip install -r studies/app-118/requirements.txt
