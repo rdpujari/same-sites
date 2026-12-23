@@ -3,8 +3,9 @@ The list comes from verify.py itself. Checks in MACHINE_DEPENDENT are reported b
 import ast,os,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-# These compare rebuilt floating-point results byte for byte, so the last digits can differ on another processor.
-MACHINE_DEPENDENT={'studies/evidence-118/verify.py'}
+# These compare rebuilt floating-point results byte for byte, so the last digits can differ on another machine.
+# On GitHub's Windows machine both differ. Rebuilt on Linux, the largest difference was below 2e-14.
+MACHINE_DEPENDENT={'studies/evidence-118/verify.py','studies/convergence-118/verify.py'}
 runs=next(ast.literal_eval(n.value) for n in ast.parse((ROOT/'verify.py').read_text(encoding='utf-8')).body
           if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='QUICK')
 rows=[];bad=0
